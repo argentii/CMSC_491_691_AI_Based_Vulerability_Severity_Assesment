@@ -1,9 +1,11 @@
-# Description + code -> direct severity
+# Matched severity experiments: wording, code evidence and assessment method
 
 This experiment uses 15 preselected CVEs with vulnerable source functions. It sends
 only the descriptions to OpenRouter for six rewrites, then sends each original/rewrite
-plus the same code to Jev for direct severity classification. No human approval is
-required. Data and logs are separate from the original pilot.
+with or without the same code to Jev. Assessment can directly classify severity or
+predict eight CVSS metrics from which Python calculates the score and band. This
+covers all four conditions in the proposal. No human approval is required. Data and
+logs are separate from the original pilot, with separate logs for each condition.
 
 ## Setup
 
@@ -123,7 +125,83 @@ with `this vulnerability` in requests. Source records remain unchanged. Resume k
 include variant ID, exact evidence/questions, model and repeat. Failed or invalid calls
 are retried. Run one collector at a time.
 
-## Analyze saved Jev responses
+## Metric-wise conditions (RQ3)
+
+`run_metricwise.py` reuses the same runner and calls `jev_client.call_state()` with
+eight Choice questions instead of the direct-severity question. All eight questions
+are submitted in **one API call per assessment**, not eight API calls.
+
+- Description-only: exactly the existing `pilot/questions.py::METRICS` questions.
+- With code: the same eight metric definitions/choices, with their evidence reference
+  expanded to the description and code and the existing code-context caveat added.
+- `metricwise.py` validates choices/probabilities, reuses `pilot/parse.py` to construct
+  the CVSS v3.1 vector, and reuses `pilot/score.py` to calculate the score and band.
+- Metric probabilities are saved separately. No severity-band probability distribution
+  is inferred from the eight marginal distributions, since their dependence is unknown.
+- Model, selected CVEs, saved rewrites, input anonymization,
+  code evidence, retry policy and raw logging follow the existing direct experiment.
+
+Run these from the repository root; add `--dry-run` to validate/count without calls:
+
+```bash
+# Condition 3: description only -> eight CVSS metrics -> score/band
+.venv/bin/python code_direct/run_metricwise.py --without-code --repeats 5
+
+# Condition 4: description plus code -> eight CVSS metrics -> score/band
+.venv/bin/python code_direct/run_metricwise.py --repeats 5
+```
+
+At 15 CVEs x seven descriptions x five repeats, each condition makes **525 calls**,
+or **1050 additional calls** before retries. No OpenRouter regeneration is needed.
+Calls begin without confirmation, as in the existing runner. `--original-only` and
+`--cve-ids code_direct/data/cve_ids_5.json` also work. Successful repeat identities
+include method, evidence, pinned model, exact questions/input and variant ID; direct
+assessments cannot suppress metric-wise collection. Existing direct hashes and logs
+are unchanged. Defaults still come from `pilot/config.py` (eight repeats); pass five
+explicitly to match the completed direct runs. No dependencies were added.
+
+New raw logs:
+
+- `data/metricwise_description_only_runs.jsonl`: condition 3.
+- `data/metricwise_runs.jsonl`: condition 4.
+
+Analyze saved responses without API calls:
+
+```bash
+.venv/bin/python code_direct/analyze_jev.py --method metricwise --without-code --repeats 5
+.venv/bin/python code_direct/analyze_jev.py --method metricwise --repeats 5
+```
+
+Outputs are `analysis_metricwise_description_only.json`/`report_metricwise_description_only.md`
+and `analysis_metricwise.json`/`report_metricwise.md`. They include the same accuracy,
+wording flip rate and category metrics as the direct runs. Per-CVE/version details also
+include score mean/range, score MAE against NVD, exact vector matches, and each metric's
+NVD agreement, value counts and mean option probabilities. Analysis reparses raw responses
+and rejects malformed metric output without treating API errors as predictions.
+
+Compare the effect of code within metric-wise assessment:
+
+```bash
+.venv/bin/python code_direct/compare_conditions.py --method metricwise --repeats 5
+```
+
+This writes `comparison_metricwise.json` and `comparison_metricwise.md`, separately from
+the existing direct comparison. For RQ3, compare the assessment methods at fixed evidence:
+
+```bash
+.venv/bin/python code_direct/compare_methods.py --without-code --repeats 5
+.venv/bin/python code_direct/compare_methods.py --repeats 5
+```
+
+Outputs are `method_comparison_description_only.json`/`.md` and `method_comparison.json`/`.md`.
+They report matched accuracy, wording flip rates, percentage-point differences and
+method-induced flips, overall/by category/by version. Positive deltas mean metric-wise
+minus direct; code-input comparisons retain with-code minus without-code semantics.
+Both use shared valid repeat indices and exclude modal ties from flip denominators.
+Missing/partial results are reported explicitly. Add `--cve-ids` with the same subset
+file to any analyzer/comparator to restrict its scope. No new significance tests are added.
+
+## Analyze saved Jev responses (direct assessment)
 
 ### Description-only comparison on the same cases
 
