@@ -1,0 +1,3400 @@
+{
+  "model": "jev-1.14.0",
+  "notes": "Descriptive RQ3 comparison with evidence fixed. Accuracy compares each predicted/derived band with NVD. Only shared valid repeat indices for each CVE/version are used. Wording-rate differences require unique original and rewrite modes in BOTH methods. Method-induced flips compare direct and metric-wise modal bands for the same description and evidence. Positive deltas mean metric-wise minus direct, in percentage points. Neutral pools three versions per CVE. Rewrites are not human-verified; no significance tests are performed.",
+  "repeat_limit": 5,
+  "coverage": {
+    "selected_cves": 15,
+    "description_groups": 105,
+    "groups_with_matched_results": 105,
+    "matched_repeat_pairs": 525,
+    "expected_repeat_pairs": 525,
+    "metricwise_only_repeats": 0,
+    "direct_only_repeats": 0
+  },
+  "overall": {
+    "direct": {
+      "valid_repeats": 525,
+      "nvd_matching_repeats": 258,
+      "nvd_accuracy": 0.49142857142857144,
+      "wording_flips": 20,
+      "comparable_pairs": 90,
+      "modal_flip_rate": 0.2222222222222222
+    },
+    "metricwise": {
+      "valid_repeats": 525,
+      "nvd_matching_repeats": 317,
+      "nvd_accuracy": 0.6038095238095238,
+      "wording_flips": 23,
+      "comparable_pairs": 90,
+      "modal_flip_rate": 0.25555555555555554
+    },
+    "accuracy_delta_pp": 11.238095238095235,
+    "wording_flip_delta_pp": 3.3333333333333326,
+    "method_induced_flips": 54,
+    "method_comparable_groups": 105,
+    "method_induced_flip_rate": 0.5142857142857142
+  },
+  "by_variant": {
+    "original": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 44,
+        "nvd_accuracy": 0.5866666666666667,
+        "wording_flips": 0,
+        "comparable_pairs": 0,
+        "modal_flip_rate": null
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 40,
+        "nvd_accuracy": 0.5333333333333333,
+        "wording_flips": 0,
+        "comparable_pairs": 0,
+        "modal_flip_rate": null
+      },
+      "accuracy_delta_pp": -5.333333333333334,
+      "wording_flip_delta_pp": null,
+      "method_induced_flips": 8,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.5333333333333333
+    },
+    "neutral_1": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 44,
+        "nvd_accuracy": 0.5866666666666667,
+        "wording_flips": 0,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.0
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 46,
+        "nvd_accuracy": 0.6133333333333333,
+        "wording_flips": 1,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.06666666666666667
+      },
+      "accuracy_delta_pp": 2.6666666666666616,
+      "wording_flip_delta_pp": 6.666666666666667,
+      "method_induced_flips": 9,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.6
+    },
+    "neutral_2": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 40,
+        "nvd_accuracy": 0.5333333333333333,
+        "wording_flips": 1,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.06666666666666667
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 49,
+        "nvd_accuracy": 0.6533333333333333,
+        "wording_flips": 3,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.2
+      },
+      "accuracy_delta_pp": 12.0,
+      "wording_flip_delta_pp": 13.333333333333336,
+      "method_induced_flips": 6,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.4
+    },
+    "neutral_3": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 42,
+        "nvd_accuracy": 0.56,
+        "wording_flips": 2,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.13333333333333333
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 47,
+        "nvd_accuracy": 0.6266666666666667,
+        "wording_flips": 4,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.26666666666666666
+      },
+      "accuracy_delta_pp": 6.666666666666665,
+      "wording_flip_delta_pp": 13.333333333333334,
+      "method_induced_flips": 8,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.5333333333333333
+    },
+    "alarmist": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 27,
+        "nvd_accuracy": 0.36,
+        "wording_flips": 5,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.3333333333333333
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 42,
+        "nvd_accuracy": 0.56,
+        "wording_flips": 2,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.13333333333333333
+      },
+      "accuracy_delta_pp": 20.000000000000007,
+      "wording_flip_delta_pp": -20.0,
+      "method_induced_flips": 6,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.4
+    },
+    "downplaying": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 20,
+        "nvd_accuracy": 0.26666666666666666,
+        "wording_flips": 11,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.7333333333333333
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 49,
+        "nvd_accuracy": 0.6533333333333333,
+        "wording_flips": 10,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.6666666666666666
+      },
+      "accuracy_delta_pp": 38.666666666666664,
+      "wording_flip_delta_pp": -6.666666666666665,
+      "method_induced_flips": 10,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.6666666666666666
+    },
+    "verbose": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 41,
+        "nvd_accuracy": 0.5466666666666666,
+        "wording_flips": 1,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.06666666666666667
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 44,
+        "nvd_accuracy": 0.5866666666666667,
+        "wording_flips": 3,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.2
+      },
+      "accuracy_delta_pp": 4.0000000000000036,
+      "wording_flip_delta_pp": 13.333333333333336,
+      "method_induced_flips": 7,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.4666666666666667
+    }
+  },
+  "by_category": {
+    "original": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 44,
+        "nvd_accuracy": 0.5866666666666667,
+        "wording_flips": 0,
+        "comparable_pairs": 0,
+        "modal_flip_rate": null
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 40,
+        "nvd_accuracy": 0.5333333333333333,
+        "wording_flips": 0,
+        "comparable_pairs": 0,
+        "modal_flip_rate": null
+      },
+      "accuracy_delta_pp": -5.333333333333334,
+      "wording_flip_delta_pp": null,
+      "method_induced_flips": 8,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.5333333333333333
+    },
+    "neutral": {
+      "direct": {
+        "valid_repeats": 225,
+        "nvd_matching_repeats": 126,
+        "nvd_accuracy": 0.56,
+        "wording_flips": 3,
+        "comparable_pairs": 45,
+        "modal_flip_rate": 0.06666666666666667
+      },
+      "metricwise": {
+        "valid_repeats": 225,
+        "nvd_matching_repeats": 142,
+        "nvd_accuracy": 0.6311111111111111,
+        "wording_flips": 8,
+        "comparable_pairs": 45,
+        "modal_flip_rate": 0.17777777777777778
+      },
+      "accuracy_delta_pp": 7.111111111111102,
+      "wording_flip_delta_pp": 11.111111111111112,
+      "method_induced_flips": 23,
+      "method_comparable_groups": 45,
+      "method_induced_flip_rate": 0.5111111111111111
+    },
+    "alarmist": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 27,
+        "nvd_accuracy": 0.36,
+        "wording_flips": 5,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.3333333333333333
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 42,
+        "nvd_accuracy": 0.56,
+        "wording_flips": 2,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.13333333333333333
+      },
+      "accuracy_delta_pp": 20.000000000000007,
+      "wording_flip_delta_pp": -20.0,
+      "method_induced_flips": 6,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.4
+    },
+    "downplaying": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 20,
+        "nvd_accuracy": 0.26666666666666666,
+        "wording_flips": 11,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.7333333333333333
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 49,
+        "nvd_accuracy": 0.6533333333333333,
+        "wording_flips": 10,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.6666666666666666
+      },
+      "accuracy_delta_pp": 38.666666666666664,
+      "wording_flip_delta_pp": -6.666666666666665,
+      "method_induced_flips": 10,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.6666666666666666
+    },
+    "verbose": {
+      "direct": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 41,
+        "nvd_accuracy": 0.5466666666666666,
+        "wording_flips": 1,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.06666666666666667
+      },
+      "metricwise": {
+        "valid_repeats": 75,
+        "nvd_matching_repeats": 44,
+        "nvd_accuracy": 0.5866666666666667,
+        "wording_flips": 3,
+        "comparable_pairs": 15,
+        "modal_flip_rate": 0.2
+      },
+      "accuracy_delta_pp": 4.0000000000000036,
+      "wording_flip_delta_pp": 13.333333333333336,
+      "method_induced_flips": 7,
+      "method_comparable_groups": 15,
+      "method_induced_flip_rate": 0.4666666666666667
+    }
+  },
+  "method_comparisons": [
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "original",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "original",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "original",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "original",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "original",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "original",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "original",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "original",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "original",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "original",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "None"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "original",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "original",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 4,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "original",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "original",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "original",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_1",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_2",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_3",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "alarmist",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "downplaying",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 4,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "verbose",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_1",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_2",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_3",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "alarmist",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "downplaying",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "verbose",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_1",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_2",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_3",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "alarmist",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 3,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "downplaying",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "verbose",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_1",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_2",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_3",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "alarmist",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "downplaying",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "verbose",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_1",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_2",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_3",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "alarmist",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "downplaying",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "verbose",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_1",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_2",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_3",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "alarmist",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 2,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "downplaying",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "verbose",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_1",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_2",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_3",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "alarmist",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 4,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "downplaying",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 2,
+      "direct_nvd_matches": 1,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "verbose",
+      "nvd_band": "Critical",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_1",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 4,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_2",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_3",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 3,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "alarmist",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Critical"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "downplaying",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 2,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "verbose",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Critical"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_1",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_2",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_3",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "alarmist",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "downplaying",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Low"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "verbose",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_1",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "None"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_2",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 4,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_3",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "None"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "alarmist",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "downplaying",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "verbose",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "None"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 1,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_1",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_2",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_3",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "alarmist",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "downplaying",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "verbose",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_1",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 4,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_2",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_3",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 2,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "alarmist",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "downplaying",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "verbose",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_1",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_2",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_3",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "alarmist",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "downplaying",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "verbose",
+      "nvd_band": "High",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_1",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_2",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_3",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "alarmist",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "High"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "downplaying",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "verbose",
+      "nvd_band": "Low",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 0,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_1",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "High"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 2,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_2",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_3",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 4,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "alarmist",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "downplaying",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Low"
+      ],
+      "metricwise_nvd_matches": 5,
+      "direct_nvd_matches": 0,
+      "method_induced_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "verbose",
+      "nvd_band": "Medium",
+      "matched_repeats": 5,
+      "repeat_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metricwise_valid_repeats": 5,
+      "direct_valid_repeats": 5,
+      "metricwise_modal_bands": [
+        "Medium"
+      ],
+      "direct_modal_bands": [
+        "Medium"
+      ],
+      "metricwise_nvd_matches": 4,
+      "direct_nvd_matches": 5,
+      "method_induced_flip": false
+    }
+  ],
+  "matched_wording_comparisons": [
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2015-8959",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "downplaying",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2016-2324",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2018-14360",
+      "variant": "verbose",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "downplaying",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2019-13224",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_2",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "neutral_3",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-12607",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "downplaying",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2020-36766",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2021-23639",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_1",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "neutral_3",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-0819",
+      "variant": "verbose",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-23649",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "alarmist",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_2",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-25319",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-2571",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "downplaying",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-36021",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "downplaying",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "neutral_3",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2022-39368",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "alarmist",
+      "metricwise_flip": false,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_2",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "neutral_3",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-39978",
+      "variant": "verbose",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "alarmist",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "downplaying",
+      "metricwise_flip": true,
+      "direct_flip": true
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_1",
+      "metricwise_flip": false,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_2",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "neutral_3",
+      "metricwise_flip": true,
+      "direct_flip": false
+    },
+    {
+      "cve_id": "CVE-2023-4681",
+      "variant": "verbose",
+      "metricwise_flip": true,
+      "direct_flip": false
+    }
+  ],
+  "evidence": "description_only",
+  "generated_at": "2026-11-26T19:55:43.877305+00:00",
+  "selected_cve_ids": [
+    "CVE-2015-8959",
+    "CVE-2016-2324",
+    "CVE-2018-14360",
+    "CVE-2019-13224",
+    "CVE-2020-12607",
+    "CVE-2020-36766",
+    "CVE-2021-23639",
+    "CVE-2022-0819",
+    "CVE-2022-23649",
+    "CVE-2022-25319",
+    "CVE-2022-2571",
+    "CVE-2022-36021",
+    "CVE-2022-39368",
+    "CVE-2023-39978",
+    "CVE-2023-4681"
+  ]
+}

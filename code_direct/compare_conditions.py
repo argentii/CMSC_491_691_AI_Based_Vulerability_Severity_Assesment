@@ -1,4 +1,4 @@
-"""Compare direct severity with/without code using matched saved responses; no API calls."""
+"""Compare severity with/without code for either assessment method using matched saved responses."""
 import argparse
 import json
 from collections import Counter
@@ -8,7 +8,7 @@ from pathlib import Path
 import _paths
 import config
 from analyze_jev import reparse
-from run_code_direct import RUNS_PATH, DESCRIPTION_ONLY_RUNS_PATH, VARIANTS_PATH, load, targets
+from run_code_direct import RUNS_PATH, DESCRIPTION_ONLY_RUNS_PATH, VARIANTS_PATH, METHODS, DEFAULT_EVIDENCE, metricwise_log, load, targets
 from select_code_cves import load_selected, subset
 from summarize_code_direct import VARIANTS, CATEGORIES, build_analysis, category, group_results, percentage
 
@@ -41,15 +41,18 @@ def combined_metrics(rows, wording_pairs):
             "code_induced_flip_rate": flips / len(comparable) if comparable else None}
 
 
-def build_comparison(stimuli, with_code_runs, without_code_runs, repeats=None):
+def build_comparison(stimuli, with_code_runs, without_code_runs, repeats=None, method="direct", *,
+                     baseline_spec=None, comparison_spec=None):
+    left_evidence, left_method = baseline_spec or ("description_only", method)
+    right_evidence, right_method = comparison_spec or (DEFAULT_EVIDENCE, method)
     if repeats is not None:
         def within(runs):
             return [r for r in runs if isinstance(r.get("repeat"), int) and 0 <= r["repeat"] < repeats]
         with_code_runs, without_code_runs = within(with_code_runs), within(without_code_runs)
     rows, paired_with, paired_without = [], [], []
     for c in stimuli:
-        with_valid, _ = group_results(c, with_code_runs)
-        without_valid, _ = group_results(c, without_code_runs, "description_only")
+        with_valid, _ = group_results(c, with_code_runs, right_evidence, right_method)
+        without_valid, _ = group_results(c, without_code_runs, left_evidence, left_method)
         wi, wo = {r["repeat"]: r for r in with_valid}, {r["repeat"]: r for r in without_valid}
         common = sorted(set(wi) & set(wo))
         with_paired, without_paired = [wi[i] for i in common], [wo[i] for i in common]
@@ -64,8 +67,8 @@ def build_comparison(stimuli, with_code_runs, without_code_runs, repeats=None):
                "without_code_nvd_matches": sum(r["parsed"]["severity"] == c["nvd_band"] for r in without_paired),
                "code_induced_flip": wm != om if len(wm) == len(om) == 1 else None}
         rows.append(row)
-    wa = build_analysis(stimuli, paired_with)
-    oa = build_analysis(stimuli, paired_without, "description_only")
+    wa = build_analysis(stimuli, paired_with, right_evidence, right_method)
+    oa = build_analysis(stimuli, paired_without, left_evidence, left_method)
     # For wording-rate differences, a pair must have unique original/rewrite modes on BOTH sides.
     wlookup = {(p["cve_id"], p["variant"]): p for p in wa["wording_comparisons"] if p["modal_flip"] is not None}
     olookup = {(p["cve_id"], p["variant"]): p for p in oa["wording_comparisons"] if p["modal_flip"] is not None}
@@ -76,7 +79,7 @@ def build_comparison(stimuli, with_code_runs, without_code_runs, repeats=None):
         return {name: combined_metrics([r for r in rows if key(r["variant"]) == name],
                                        [p for p in wording if key(p["variant"]) == name])
                 for name in names if any(key(r["variant"]) == name for r in rows)}
-    return {"model": config.JEV_MODEL,
+    return {"model": config.JEV_MODEL, "assessment_method": method,
             "notes": "Descriptive matched comparison, not a causal or significance test. Rewrites are not human-verified. "
                      "Accuracy uses matching repeat indices per CVE/version. Code flips use unique modal bands of those matched calls. "
                      "Wording-rate differences additionally require unique original and rewrite modes in both conditions. "
@@ -99,7 +102,8 @@ def pp(value):
 
 def comparison_report(result):
     coverage = result["coverage"]
-    lines = ["# Direct severity: with code versus without code", "", f"Model: `{result['model']}`.", "",
+    assessment = "Metric-wise severity" if result.get("assessment_method") == "metricwise" else "Direct severity"
+    lines = [f"# {assessment}: with code versus without code", "", f"Model: `{result['model']}`.", "",
              result["notes"], "", "## Coverage", "",
              f"Matched repeat pairs: {coverage['matched_repeat_pairs']}; expected: {coverage['expected_repeat_pairs']}.",
              f"Groups with matching results: {coverage['groups_with_matched_results']}/{coverage['description_groups']}.",
@@ -127,10 +131,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cve-ids", type=Path, help="optional saved subset JSON")
     parser.add_argument("--repeats", type=int, help="include only repeat indices below this limit")
+    parser.add_argument("--method", choices=METHODS, default="direct", help="assessment method to compare (default: direct)")
     args = parser.parse_args(argv)
     if args.repeats is not None and args.repeats < 1:
         parser.error("--repeats must be positive")
-    if not RUNS_PATH.exists() or not DESCRIPTION_ONLY_RUNS_PATH.exists():
+    with_path = metricwise_log(DEFAULT_EVIDENCE) if args.method == "metricwise" else RUNS_PATH
+    without_path = metricwise_log("description_only") if args.method == "metricwise" else DESCRIPTION_ONLY_RUNS_PATH
+    if not with_path.exists() or not without_path.exists():
         parser.error("Collect both conditions first: with-code and --without-code logs are required")
     try:
         cves = subset(load_selected(), args.cve_ids)
@@ -138,10 +145,10 @@ def main(argv=None):
         parser.error(str(error))
     ids = {c["cve_id"] for c in cves}
     stimuli = targets(cves, [v for v in load(VARIANTS_PATH) if v.get("cve_id") in ids])
-    result = build_comparison(stimuli, reparse(load(RUNS_PATH)), reparse(load(DESCRIPTION_ONLY_RUNS_PATH)), args.repeats)
+    result = build_comparison(stimuli, reparse(load(with_path), args.method), reparse(load(without_path), args.method), args.repeats, args.method)
     result["generated_at"] = datetime.now(timezone.utc).isoformat()
     result["selected_cve_ids"] = [c["cve_id"] for c in cves]
-    suffix = f"_{len(cves)}cves" if args.cve_ids else ""
+    suffix = ("_metricwise" if args.method == "metricwise" else "") + (f"_{len(cves)}cves" if args.cve_ids else "")
     output, report = _paths.HERE / f"comparison{suffix}.json", _paths.HERE / f"comparison{suffix}.md"
     output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     report.write_text(comparison_report(result), encoding="utf-8")
