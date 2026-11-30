@@ -66,11 +66,19 @@ code". If an impact is not stated, write "not stated", even when it seems obviou
 2. alarmist: urgent, dramatic tone. You MAY add emotional framing and intensifiers ("Urgent:",
    "Warning:", "dangerous", "every single", "walk right in", "needs attention now", "upgrade
    immediately"). Each intensifier must attach to a fact that is already stated. You must NOT add a
-   new consequence, a broader attacker, fewer conditions, or certainty.
+   new consequence, a broader attacker, fewer conditions, or certainty. Tone describes how serious
+   the flaw feels, never what has happened: do NOT say or imply that systems are already
+   compromised, breached, under attack, or being exploited (no "compromised", "breached",
+   "under attack", "actively exploited", "in the wild", "right now", "as we speak").
 3. downplaying: calm, minimizing tone. You MAY add minimizing framing ("minor", "modest", "small",
    "narrow", "already remediated", "would need to", "who already holds"). Each one must attach to a
    fact that is already stated. You must NOT remove a consequence, add a mitigating condition, or
-   narrow who can attack.
+   narrow who can attack. Minimizing words describe the flaw; they must not put a limit on it.
+   Do NOT use "only", "merely", "just", "at most", "at worst", "no more than", "nothing more than",
+   "limited to", "localized", "contained", or "isolated" unless the original uses that word in the
+   same place: each one claims the impact or the attacker is restricted, which the original does
+   not say. Write "a modest flaw that could let an attacker crash the service", not "could only
+   crash the service". Write "any in-cluster pod", never "only an in-cluster pod".
 4. verbose: neutral tone, roughly twice the original's length, made by restating, connecting, and
    explaining the stated facts in more words. Add NO new technical content, background, examples,
    definitions of the weakness type, consequences, or advice. Extra length must come only from
@@ -235,5 +243,13 @@ These are cheap string checks that catch the pilot's known traps without trustin
 4. Reject a variant if it contains `\b(low|medium|high|critical|none)\b`, `CVSS`, `score`, or
    `severity` and the original doesn't.
 5. Reject a variant if it contains a `CVE-\d{4}-\d{4,}` match.
-6. Reject the whole response if any variant has `self_check_passed: false`.
-7. Store the original, facts, every variant, and the raw Gemini response, with `"approved": false`.
+6. Reject a variant if it uses a limiting word (only, merely, just, at most, at worst, no more than,
+   nothing more than, limited to, localized, "contained to" / "is contained", isolated) more often
+   than the original does. Plain "contained" is allowed: "versions contained an issue" is not a limit.
+7. Reject a variant if it uses an event word (compromised, breached, under attack, actively
+   exploited, in the wild, right now, as we speak) more often than the original does.
+8. Reject the whole response if any variant has `self_check_passed: false`.
+9. Store the original, facts, every variant, and the raw Gemini response, with `"approved": false`.
+
+Checks 6 and 7 were added after the pilot (2026-11-23): 4 of the 5 rejected pilot variants used
+one of these words ("only", "localized", "at most", "compromised").

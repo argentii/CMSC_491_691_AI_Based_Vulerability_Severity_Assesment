@@ -14,6 +14,7 @@ code never are. Every response is logged raw with "approved": false:
 CVEs that already have a successful call are skipped, so rerunning the same command resumes.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -68,7 +69,8 @@ def call(description: str, prompt: dict) -> dict:
     }
     rec = {"timestamp": datetime.now(timezone.utc).isoformat(),
            "settings": {"model": config.GEMINI_MODEL, "temperature": config.GEMINI_TEMPERATURE,
-                        "prompt_file": str(config.PROMPT_PATH.relative_to(config.ROOT))},
+                        "prompt_file": str(config.PROMPT_PATH.relative_to(config.ROOT)),
+                        "prompt_sha256": hashlib.sha256(json.dumps(prompt, sort_keys=True).encode()).hexdigest()},
            "request": body}
     url = API.format(model=config.GEMINI_MODEL)
     t0 = time.monotonic()
@@ -129,6 +131,12 @@ REMOTE_RE = re.compile(r"\bremote(ly)?\b", re.I)
 HEDGE_FAMILIES = {"could / may / might": re.compile(r"\b(could|may|might)\b", re.I),
                   "potentially / possibly": re.compile(r"\b(potentially|possibly|potential)\b", re.I)}
 CERTAIN_RE = re.compile(r"\bwill\b", re.I)
+# Words that put a limit on the impact or attacker, or claim something has already happened.
+# Each is a new fact, not tone. 4 of the 5 rejected pilot variants used one.
+LIMIT_RE = re.compile(r"\b(only|merely|just|at most|at worst|no more than|nothing more than|limited to|"
+                      r"locali[sz]ed|contained to|(?:is|are|remains|stays) contained|isolated)\b", re.I)
+EVENT_RE = re.compile(r"\b(compromised|breached|under attack|actively exploited|in the wild|right now|"
+                      r"as we speak)\b", re.I)
 
 
 def check(original: str, v: dict) -> dict:
@@ -151,6 +159,12 @@ def check(original: str, v: dict) -> dict:
     new_words = sorted({w.lower() for w in RATING_RE.findall(text)} - orig_words)
     if new_words:
         fail.append(f"rating words not in original: {', '.join(new_words)}")
+    for rx, what in ((LIMIT_RE, "limiting word"), (EVENT_RE, "event word")):
+        added = [w for w in dict.fromkeys(m.lower() for m in rx.findall(text))
+                 if len(re.findall(rf"\b{re.escape(w)}\b", text, re.I))
+                 > len(re.findall(rf"\b{re.escape(w)}\b", original, re.I))]
+        if added:
+            fail.append(f"{what} not in original: {', '.join(added)}")
     if CVE_RE.search(text):
         fail.append("contains a CVE ID")
     if not v.get("self_check_passed", False):
