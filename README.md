@@ -77,7 +77,7 @@ cd pilot
 
 | Step | Command | Calls Jev? | What it does |
 |---|---|---|---|
-| 2. Test access | `../.venv/bin/python test_call.py [CVE_ID] [REPEATS]` | Yes, `REPEATS` calls (default 1) | Fetches one CVE from NVD, removes the ID from the text, sends it to Jev, and prints the raw response alongside NVD's vector. Defaults: `CVE-2023-38545`, 1 repeat. |
+| 2. Test access | `../.venv/bin/python test_call.py [CVE_ID] [REPEATS] [--raw] [-v]` | Yes, `REPEATS` calls (default 1) | Fetches one CVE from NVD, removes the ID from the text, sends it to Jev, and shows each metric's answer and probability next to NVD's vector. `--raw` also prints the raw response. `-v`/`--verbose` shows everything for every call: the NVD fetch, the exact request (all question wording), call metadata and cost, every option's probability, the raw body, the option→letter mapping and the step-by-step score. Defaults: `CVE-2023-38545`, 1 repeat. |
 | 4.1 Pick CVEs | `../.venv/bin/python fetch_cves.py [END_DATE]` | No | Picks 15 CVEs (3 Low, 4 Medium, 4 High, 4 Critical) that have NVD-assigned v3.1 vectors, one per product and CWE type where possible, from the 120 days before `END_DATE` (default `2026-06-30`). Overwrites `data/cves.jsonl`. |
 | 4.2 Noise test | `../.venv/bin/python run_noise.py [--yes]` | Yes, 15 × 8 = 120 | Sends each original description unchanged 8 times. It prints the call count and asks `Proceed? [y/N]` first, unless you pass `--yes`, which skips the prompt. If interrupted, rerunning it skips the calls already done. |
 | 5. Variants | `../.venv/bin/python run_variants.py [--yes]` | Yes, approved variants × 8 (pilot: 5 × 3 × 8 = 120) | Sends each variant in `data/variants.jsonl` that is marked `"approved": true`, 8 times. Shows the call count and asks first, unless you pass `--yes`. If interrupted, rerunning it skips the calls already done. |
@@ -112,6 +112,55 @@ Three tabs, mirroring the report:
 - **Noise test** — one row per CVE (same-vector stability, per-metric agreement, score range, bands, probability spread, match against NVD). Click a row for per-run detail: distinct vectors with counts and how each differs from NVD, stacked probability bars (one per run, plus the mean), and a run log including errors.
 - **Variants** — per CVE: the noise floor row, then each variant's modal vector (chips red where it differs from the original's), mean score, Δ score, and per-metric severity-index Δ. Bold means beyond the noise floor; `[L→H]` marks a changed most-common answer. Click a row for the variant text, the original, the fact list, and that variant's probability bars.
 - **Direction** — for each version and metric, how many CVEs moved beyond the noise floor toward more severe (↑) or less severe (↓), plus the mean Δ score.
+
+## Web app (study data + live runs)
+
+`app/server.py` is a local web app for the metric-wise experiment. Like the dashboard, it uses only
+the Python standard library plus this repo's own modules, has no build step, and works the same on
+Linux, macOS and Windows. Run it from the repo root:
+
+```bash
+.venv/bin/python app/server.py --open
+```
+
+On Windows, use `.venv\Scripts\python app\server.py --open`.
+
+- `--open`: opens http://127.0.0.1:8035 in your default browser.
+- `--port 9000`: listens on another port (default 8035, so it can run beside the dashboard on 8034).
+- `--host`: the network interface to bind. Keep the default `127.0.0.1`. Any other value lets other
+  machines read the study data and **turns live runs off**, so nobody else can spend your Jev credit.
+
+Stop it with Ctrl-C. It has two modes:
+
+- **Study data**: pick one of the 15 `code_direct` CVEs and the evidence condition (description only, or
+  description + code). It shows Jev's most common vector next to NVD's, the mean probability of every
+  option for all 8 metrics, and a table of the 6 rewordings with Δ score and the metrics that moved
+  beyond the noise floor. Click a version to see a word-level diff against the original. This reads
+  the saved `code_direct/data/metricwise*_runs.jsonl` files and **never calls Jev**.
+- **New description**: paste a description (and optionally code), write your own rewordings with the
+  same facts, and choose the repeats. The button shows the call count; clicking it opens a
+  confirmation with the call count and estimated cost, and nothing is sent until you confirm. CVE IDs
+  are replaced with "this vulnerability" first. Every raw response goes to `data/app_runs.jsonl` and
+  each run's inputs to `data/app_jobs.jsonl`, so **Previous runs** can reopen any run without new
+  calls. These two files are git-ignored because they hold whatever text you paste.
+
+The noise floor is the same as the dashboard's: a metric counts as moved when its probability-weighted
+severity index shifts by more than the original's own spread across repeats (at least 0.05).
+
+Your Jev key is read from `.env` on the server side and never sent to the browser. The page can only
+start runs from its own address: requests need a custom header and a matching `Host`, which blocks
+other websites from triggering calls through your browser.
+
+Offline tests (fake Jev client, no API calls):
+
+```bash
+.venv/bin/python -m unittest discover -s app -p 'test_*.py' -v
+```
+
+- `-m unittest discover`: finds and runs test files automatically.
+- `-s app`: searches the `app/` folder.
+- `-p 'test_*.py'`: runs only files matching that name pattern.
+- `-v`: prints each test's name and result.
 
 ## What gets sent to Jev
 
@@ -245,6 +294,11 @@ pilot/
   reword.py        writes variants with Gemini (prompt in prompts/gemini_reword.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
+app/
+  server.py        local web app: study data viewer + confirmed live Jev runs
+  analysis.py      saved runs -> per-version stats, noise floor, deltas (no API calls)
+  static/          app frontend: index.html + app.js + style.css (no build step)
+  test_app.py      offline tests with a fake Jev client
 prompts/
   gemini_reword.md the Gemini prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)

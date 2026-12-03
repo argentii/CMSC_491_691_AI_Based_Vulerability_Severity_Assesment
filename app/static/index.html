@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jev framing check</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">Jev framing check</div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-study" data-mode="study" aria-selected="true">Study data</button>
+      <button role="tab" id="tab-new" data-mode="new" aria-selected="false">New description</button>
+    </div>
+    <div class="status" id="status">connecting…</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note" id="note"></p>
+  <div class="row">
+    <section class="panel input" id="input" aria-label="Input"></section>
+    <section class="panel result" id="result" aria-label="Jev assessment" aria-live="polite"></section>
+  </div>
+  <section class="panel" id="robust" aria-label="Robustness to rewording"></section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">Send these calls to Jev?</h2>
+    <div id="confirm-body"></div>
+    <div class="dialog-actions">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="send" class="primary" id="confirm-send">Send</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

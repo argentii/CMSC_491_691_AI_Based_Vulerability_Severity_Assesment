@@ -4,3 +4,10 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Web app logs: hold whatever text is pasted into the app
+data/app_runs.jsonl
+data/app_jobs.jsonl
+
+# Personal Claude Code settings for this project
+.claude/settings.local.json
