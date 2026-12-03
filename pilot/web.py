@@ -148,7 +148,7 @@ def build_bundle():
         "model": config.JEV_MODEL, "cvss_version": config.CVSS_VERSION, "repeats": config.REPEATS,
         "total_calls": len(runs), "noise_calls": len(noise), "variant_calls": len(vruns),
         "other_calls": len(runs) - len(noise) - len(vruns),
-        "input_tokens": total_tokens, "cost_usd": total_tokens * 0.042 / 1e6,
+        "input_tokens": total_tokens, "cost_usd": total_tokens * config.JEV_PRICE_IN / 1e6,
         "generated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "metric_order": ORDER, "kinds": KINDS,
     }}
