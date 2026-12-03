@@ -4,7 +4,7 @@
 
 - Model: `jev-1.14.0` (temperature/seed not exposed by Jev)
 - CVSS v3.1, 8 repeats per input, 8 Choice questions per call
-- Total Jev calls logged: 246 (120 noise); input tokens: 310,736 (≈ $0.0131 at $0.042/Mtok)
+- Total Jev calls logged: 450 (120 noise); input tokens: 566,168 (≈ $0.0238 at $0.042/Mtok, price as of 2026-12-03; may have changed)
 
 ## Noise test (identical input)
 
@@ -57,7 +57,7 @@ Agreement = share of runs matching the most common answer. Max prob spread = lar
 
 ## Variants (reworded input)
 
-15 approved variants (5 CVEs × 3), 8 runs each; 120 calls, 0 errors/invalid.
+15 approved variants (5 CVEs × 3), 8 runs each; 320 calls, 0 errors/invalid.
 
 **How to read:** *Severity index* per metric = Σ p(option) × rank, with options ranked least→most severe and scaled to 0–1 (e.g. AV: physical 0, local ⅓, adjacent ⅔, network 1), averaged over 8 runs. *Δ* = variant minus original. A Δ is **bold** only when it is larger than the original's own run-to-run range of that index (the noise floor row, never below 0.05); smaller shifts are not evidence of a framing effect. Brackets mark a change in the most common answer.
 
@@ -151,7 +151,7 @@ Per version and metric: number of CVEs that moved toward more severe (↑) or le
 ## Recommendation for the full study
 
 - **Repeats:** use **10 per input** and compare average option probabilities, not single top answers. The noise test showed top answers flipping on half the CVEs, and probability ranges of about 0.10. Repeats cost almost nothing.
-- **Call count and cost:** 300 CVEs × 7 versions × 10 repeats = **21,000 calls**. At about 1,260 input tokens per call that is about 26.5M tokens, or **about $1.10** at $0.042 per million tokens (output is free). At pilot latency, run one after another, this takes under an hour, depending on the organization's rate limit.
+- **Call count and cost:** 300 CVEs × 7 versions × 10 repeats = **21,000 calls**. At about 1,260 input tokens per call that is about 26.5M tokens, or **about $1.10** at $0.042 per million tokens (output is free; price as of 2026-12-03, may have changed). At pilot latency, run one after another, this takes under an hour, depending on the organization's rate limit.
 - **Versions per CVE (7):** the original, **3 neutral paraphrases**, 1 alarmist, 1 downplaying, and 1 more (for example, a terse or long version). The 3 neutral paraphrases measure the effect of wording alone, so tone is judged against them rather than against the original only.
 - **Pin the model** to `jev-1.14.0`, as in the pilot, and record `model_version` on every call (already done).
 - **Questions:** keep `questions.py` unchanged so the full study matches the pilot. Do **not** retune the criteria to match NVD more closely. Accuracy is a separate question, and tuning to the pilot cases would be overfitting.
