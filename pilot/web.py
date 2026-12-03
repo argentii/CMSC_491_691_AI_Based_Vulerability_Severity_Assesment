@@ -149,6 +149,7 @@ def build_bundle():
         "total_calls": len(runs), "noise_calls": len(noise), "variant_calls": len(vruns),
         "other_calls": len(runs) - len(noise) - len(vruns),
         "input_tokens": total_tokens, "cost_usd": total_tokens * config.JEV_PRICE_IN / 1e6,
+        "price_per_m": config.JEV_PRICE_IN, "price_as_of": config.JEV_PRICE_AS_OF,
         "generated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
         "metric_order": ORDER, "kinds": KINDS,
     }}

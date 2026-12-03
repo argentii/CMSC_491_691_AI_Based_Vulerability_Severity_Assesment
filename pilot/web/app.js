@@ -616,7 +616,7 @@ async function boot() {
   document.getElementById("meta-line").textContent =
     `model ${D.meta.model} · CVSS v${D.meta.cvss_version} · ${D.meta.repeats} repeats/input · ` +
     `${D.meta.total_calls} calls logged (${D.meta.noise_calls} noise, ${D.meta.variant_calls} variant, ${D.meta.other_calls} test) · ` +
-    `${D.meta.input_tokens.toLocaleString()} input tokens ≈ $${D.meta.cost_usd.toFixed(4)} · data rebuilt ${D.meta.generated_at}`;
+    `${D.meta.input_tokens.toLocaleString()} input tokens ≈ $${D.meta.cost_usd.toFixed(4)} (at $${D.meta.price_per_m}/M input tokens, price as of ${D.meta.price_as_of}; may have changed) · data rebuilt ${D.meta.generated_at}`;
   renderCompare();
   renderNoise();
   renderSummary();
