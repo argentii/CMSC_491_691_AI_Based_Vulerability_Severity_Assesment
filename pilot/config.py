@@ -16,7 +16,10 @@ N_NOISE_CVES = 15
 # Pinned version, not the moving `jev-latest` alias, so answers can't change mid-study.
 JEV_MODEL = "jev-1.14.0"
 JEV_MAX_RETRIES = 4  # SDK retries 408/429/5xx with backoff and honours retry-after
+# Disclaimer: hardcoded price as of 2026-12-03, not fetched live. TypeSafe may change it; check the
+# current price before quoting costs, and update both lines below when it changes.
 JEV_PRICE_IN = 0.042  # USD per million input tokens; output tokens are free
+JEV_PRICE_AS_OF = "2026-12-03"
 # Jev exposes no temperature or seed, so nothing to fix: the noise test measures natural variation.
 
 NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"

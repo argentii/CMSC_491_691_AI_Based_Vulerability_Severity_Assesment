@@ -23,7 +23,7 @@
 ## Recommendation for the full study
 
 - **Repeats:** use **10 per input** and compare average option probabilities, not single top answers. The noise test showed top answers flipping on half the CVEs, and probability ranges of about 0.10. Repeats cost almost nothing.
-- **Call count and cost:** 300 CVEs × 7 versions × 10 repeats = **21,000 calls**. At about 1,260 input tokens per call that is about 26.5M tokens, or **about $1.10** at $0.042 per million tokens (output is free). At pilot latency, run one after another, this takes under an hour, depending on the organization's rate limit.
+- **Call count and cost:** 300 CVEs × 7 versions × 10 repeats = **21,000 calls**. At about 1,260 input tokens per call that is about 26.5M tokens, or **about $1.10** at $0.042 per million tokens (output is free; price as of 2026-12-03, may have changed). At pilot latency, run one after another, this takes under an hour, depending on the organization's rate limit.
 - **Versions per CVE (7):** the original, **3 neutral paraphrases**, 1 alarmist, 1 downplaying, and 1 more (for example, a terse or long version). The 3 neutral paraphrases measure the effect of wording alone, so tone is judged against them rather than against the original only.
 - **Pin the model** to `jev-1.14.0`, as in the pilot, and record `model_version` on every call (already done).
 - **Questions:** keep `questions.py` unchanged so the full study matches the pilot. Do **not** retune the criteria to match NVD more closely. Accuracy is a separate question, and tuning to the pilot cases would be overfitting.

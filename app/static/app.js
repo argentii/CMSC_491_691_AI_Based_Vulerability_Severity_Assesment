@@ -132,7 +132,7 @@
         const e = await post('/api/estimate', S.draft);
         btn.textContent = `Run ${e.calls} Jev call${e.calls === 1 ? '' : 's'}`;
         btn.disabled = S.job?.status === 'running';
-        nt.textContent = `${e.calls / S.draft.repeats} versions × ${S.draft.repeats} repeats · about $${e.cost_usd.toFixed(4)} · you confirm before it sends`;
+        nt.textContent = `${e.calls / S.draft.repeats} versions × ${S.draft.repeats} repeats · about $${e.cost_usd.toFixed(4)} (price as of ${e.price_as_of}) · you confirm before it sends`;
       } catch (err) { btn.textContent = 'Run Jev'; btn.disabled = true; nt.textContent = err.message; }
     }, 250);
   }
@@ -144,7 +144,7 @@
     $('#confirm-body').innerHTML = `
       <ul>
         <li><b>${e.calls} calls</b> to ${esc(S.status.model)}: ${versions} version${versions === 1 ? '' : 's'} × ${S.draft.repeats} repeats</li>
-        <li>About ${e.input_tokens.toLocaleString()} input tokens, roughly <b>$${e.cost_usd.toFixed(4)}</b></li>
+        <li>About ${e.input_tokens.toLocaleString()} input tokens, roughly <b>$${e.cost_usd.toFixed(4)}</b> at $${e.price_per_m}/M input tokens (price as of ${e.price_as_of}; may have changed)</li>
         <li>${S.draft.include_code ? 'Description and code' : 'Description only'}; CVE IDs replaced first</li>
         <li>Every raw response is saved to <span class="mono">data/app_runs.jsonl</span></li>
       </ul>`;

@@ -156,7 +156,8 @@ def v_meta(rec):
     if u:
         kv("tokens", f"{u.get('input_tokens')} input · {u.get('output_tokens')} output", indent=6)
         kv("cost", f"${u.get('input_tokens', 0) * config.JEV_PRICE_IN / 1e6:.7f} "
-                   f"({u.get('input_tokens')} × ${config.JEV_PRICE_IN}/M input; output free)", indent=6)
+                   f"({u.get('input_tokens')} × ${config.JEV_PRICE_IN}/M input; output free; "
+                   f"price as of {config.JEV_PRICE_AS_OF}, may have changed)", indent=6)
     if not rec["ok"]:
         kv("error type", st(rec.get("error_type"), RED), indent=6)
         kv("HTTP status", rec.get("status"), indent=6)
@@ -352,5 +353,5 @@ if failed:
     print(f"  {'Errors':<18}" + st(f"{failed} of {args.repeats} calls failed or were invalid", RED))
 if args.verbose:
     print(f"  {'Total cost':<18}${total_tokens * config.JEV_PRICE_IN / 1e6:.7f} "
-          f"for {total_tokens} input tokens")
+          f"for {total_tokens} input tokens (price as of {config.JEV_PRICE_AS_OF}, may have changed)")
 print(st(f"\n  Saved {args.repeats} record{'s' if args.repeats != 1 else ''} to {config.RUNS_PATH}", DIM))
