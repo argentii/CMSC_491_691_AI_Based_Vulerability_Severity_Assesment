@@ -22,7 +22,8 @@ L = ["# Jev framing-robustness pilot report", "",
      f"- Model: `{config.JEV_MODEL}` (temperature/seed not exposed by Jev)",
      f"- CVSS v{config.CVSS_VERSION}, {config.REPEATS} repeats per input, 8 Choice questions per call",
      f"- Total Jev calls logged: {len(runs)} ({len(noise)} noise); input tokens: {total_tokens:,} "
-     f"(≈ ${total_tokens * 0.042 / 1e6:.4f} at $0.042/Mtok)", "",
+     f"(≈ ${total_tokens * config.JEV_PRICE_IN / 1e6:.4f} at ${config.JEV_PRICE_IN}/Mtok, "
+     f"price as of {config.JEV_PRICE_AS_OF}; may have changed)", "",
      "## Noise test (identical input)", "",
      "Agreement = share of runs matching the most common answer. "
      "Max prob spread = largest (max − min) of any option's probability across runs, over all metrics.", "",

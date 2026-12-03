@@ -46,7 +46,6 @@ STUDY_ORDER = ["original", "neutral_1", "neutral_2", "neutral_3", "alarmist", "d
 APP_RUNS = ROOT / "data" / "app_runs.jsonl"
 APP_JOBS = ROOT / "data" / "app_jobs.jsonl"
 
-PRICE_PER_M_INPUT = 0.042  # USD per million input tokens; output is free (README)
 MAX_REPEATS, MAX_VERSIONS = 20, 10
 MAX_TEXT, MAX_CODE, MAX_BODY = 8_000, 40_000, 200_000
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)  # same pattern as code_direct/direct_severity.py
@@ -170,7 +169,9 @@ def estimate(spec):
     base, per_char = (1_450, 1 / 3) if spec["include_code"] else (1_230, 1 / 4)
     code_chars = len(spec["code"]) + len(spec["language"])
     tokens = sum(base + (len(v["text"]) + code_chars) * per_char for v in spec["versions"]) * spec["repeats"]
-    return {"calls": calls, "input_tokens": round(tokens), "cost_usd": tokens * PRICE_PER_M_INPUT / 1e6}
+    import config  # pilot/config.py: hardcoded Jev price and the date it was checked
+    return {"calls": calls, "input_tokens": round(tokens), "cost_usd": tokens * config.JEV_PRICE_IN / 1e6,
+            "price_per_m": config.JEV_PRICE_IN, "price_as_of": config.JEV_PRICE_AS_OF}
 
 
 def job_state(spec, text):

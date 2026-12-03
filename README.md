@@ -86,9 +86,13 @@ cd pilot
 | Full study: pick CVEs | `../.venv/bin/python select_cves.py [--force]` | No | Picks the 300 full-study CVEs into `data/study_cves.jsonl` (see [Generating variants](#generating-variants-with-gemini-for-the-full-study)). |
 | Full study: variants | `../.venv/bin/python reword.py --input ../data/study_cves.jsonl [--yes]` | No (calls Gemini, 1 per CVE) | Writes 6 variants per CVE with Gemini. Asks first, resumes if rerun. |
 
-Every script that calls Jev shows the call count before it runs. At the current price ($0.042 per
-million input tokens, with output free), one call costs about $0.00006. The whole pilot of about 240
-calls costs about $0.015.
+Every script that calls Jev shows the call count before it runs. At $0.042 per million input tokens,
+with output free, one call costs about $0.00006. The whole pilot of about 240 calls costs about $0.015.
+
+> **Price disclaimer:** the Jev price is hardcoded as of 2026-12-03 (`JEV_PRICE_IN` and
+> `JEV_PRICE_AS_OF` in `pilot/config.py`). It is not fetched live, so every cost estimate in the
+> scripts, the dashboards and this README may be out of date. Check TypeSafe's current price before
+> relying on a cost figure, and update both settings when it changes.
 
 ## Web dashboard
 
