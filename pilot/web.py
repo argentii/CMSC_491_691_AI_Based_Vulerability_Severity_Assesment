@@ -17,11 +17,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config  # noqa: E402
+from checks import check_text  # noqa: E402
 from parse import ORDER  # noqa: E402
 from score import score  # noqa: E402
 
 WEB = Path(__file__).resolve().parent / "web"
-KINDS = ["neutral", "alarmist", "downplaying"]
+KINDS = ["neutral", "alarmist", "downplaying", "verbose"]
+GEMINI_VARIANTS_PATH = config.DATA / "gemini_pilot_variants.jsonl"  # approved Gemini variants run on Jev
 # Least -> most severe option letters per metric, for the 0..1 severity index (see summarize.py).
 SEV = {"AV": "PLAN", "AC": "HL", "PR": "HLN", "UI": "RN", "S": "UC", "C": "NLH", "I": "NLH", "A": "NLH"}
 MIN_FLOOR = 0.05  # same noise floor as summarize.py
@@ -97,10 +99,47 @@ def group_stats(rs):
     }
 
 
+def kind_of(variant):
+    """gemini_neutral_2 -> neutral; neutral -> neutral."""
+    return variant.removeprefix("gemini_").split("_")[0]
+
+
+def variant_defs():
+    """Approved variants from both sources, as (definition, source) pairs."""
+    out = [(v, "hand-written") for v in load(config.VARIANTS_PATH) if v.get("approved", True)]
+    out += [(v, "gemini") for v in load(GEMINI_VARIANTS_PATH) if v.get("approved")]
+    return out
+
+
+def compare(ok, vr):
+    """Compare a variant's ok runs with the original's ok runs, in plain terms the UI can show."""
+    os_, vs = group_stats(ok), group_stats(vr)
+    o_letters, v_letters = letters(os_["modal_vector"]), letters(vs["modal_vector"])
+    o_band, v_band = score(os_["modal_vector"])[1], score(vs["modal_vector"])[1]
+    d_score = vs["score_mean"] - os_["score_mean"]
+    # A score change counts only if the variant's mean leaves the original's own run-to-run range.
+    if vs["score_mean"] > os_["score_hi"]:
+        verdict = "higher"
+    elif vs["score_mean"] < os_["score_lo"]:
+        verdict = "lower"
+    else:
+        verdict = "same"
+    metric_deltas = {}
+    for m in ORDER:
+        d = sev_index(vr, m) - sev_index(ok, m)
+        metric_deltas[m] = {"delta": d, "beyond": abs(d) > sev_noise(ok, m),
+                            "change": None if v_letters[m] == o_letters[m] else [o_letters[m], v_letters[m]]}
+    return {"stats": vs, "delta_score": d_score, "verdict": verdict,
+            # Only report a band change the score change supports: inside the original's own range,
+            # a different modal band is noise (the original's runs may already straddle a boundary).
+            "band_change": None if o_band == v_band or verdict == "same" else [o_band, v_band],
+            "metric_deltas": metric_deltas}
+
+
 def build_bundle():
     cves = load(config.CVES_PATH)
     runs = load(config.RUNS_PATH)
-    vdefs = load(config.VARIANTS_PATH)
+    vdefs = variant_defs()
     noise = [r for r in runs if r.get("run_type") == "noise"]
     vruns = [r for r in runs if r.get("run_type") == "variant"]
     total_tokens = sum((r.get("usage") or {}).get("input_tokens") or 0 for r in runs)
@@ -111,64 +150,61 @@ def build_bundle():
         "other_calls": len(runs) - len(noise) - len(vruns),
         "input_tokens": total_tokens, "cost_usd": total_tokens * 0.042 / 1e6,
         "generated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
-        "metric_order": ORDER,
+        "metric_order": ORDER, "kinds": KINDS,
     }}
 
-    direction = {k: {m: {"up": 0, "down": 0} for m in ORDER} for k in KINDS}
-    score_shift = {k: [] for k in KINDS}
-
+    summary = {}  # (source, kind) -> {"shifts": [...], "verdicts": Counter, "metrics": {m: {up, down}}}
     cards = []
     for c in cves:
         cid = c["cve_id"]
         rs = [r for r in noise if r.get("cve_id") == cid]
         ok = ok_runs(rs)
-        card = {k: c[k] for k in c if k != "description"}
-        card["description"] = c["description"]
+        card = dict(c)
         card["noise_runs"] = [trim_run(r) for r in sorted(rs, key=lambda r: r.get("repeat") or 0)]
         card["errors"] = len(rs) - len(ok)
         card["stats"] = None
         card["nvd_match"] = None
+        card["nvd_score"] = float(c["nvd_score"])
         if ok:
             st = group_stats(ok)
             card["stats"] = st
+            card["modal_band"] = score(st["modal_vector"])[1]
             nvd = letters(c["nvd_vector"])
             jev = letters(st["modal_vector"])
             match = [m for m in ORDER if nvd[m] == jev[m]]
             card["nvd_match"] = {"metrics": match, "n": len(match), "of": len(ORDER),
                                  "diff": [m for m in ORDER if m not in match]}
-        # variants
         vlist = []
-        vdefs_cve = [v for v in vdefs if v["cve_id"] == cid]
-        for vdef in vdefs_cve:
-            vr = ok_runs([r for r in vruns if r.get("cve_id") == cid and r.get("variant") == vdef["variant"]])
-            item = {"variant": vdef["variant"], "text": vdef["text"], "facts": vdef.get("facts"),
-                    "approved": vdef.get("approved"), "runs": [trim_run(r) for r in vr],
-                    "errors": len([r for r in vruns if r.get("cve_id") == cid and r.get("variant") == vdef["variant"]]) - len(vr)}
+        for vdef, source in vdefs:
+            if vdef["cve_id"] != cid:
+                continue
+            all_vr = [r for r in vruns if r.get("variant_id") == vdef["variant_id"]]
+            vr = ok_runs(all_vr)
+            kind = kind_of(vdef["variant"])
+            item = {"variant_id": vdef["variant_id"], "variant": vdef["variant"].removeprefix("gemini_"),
+                    "kind": kind, "source": source, "text": vdef["text"], "facts": vdef.get("facts"),
+                    "runs": [trim_run(r) for r in vr], "errors": len(all_vr) - len(vr), "stats": None,
+                    # Same automatic meaning-preservation checks reword.py applies to new variants.
+                    "checks": check_text(vdef.get("original") or c["description"], vdef["text"])}
             if ok and vr:
-                vs = group_stats(vr)
-                item["stats"] = vs
-                o_scores = [score(r["parsed"]["vector"])[0] for r in ok]
-                o_letters = letters(group_stats(ok)["modal_vector"])
-                v_letters = letters(vs["modal_vector"])
-                d_score = vs["score_mean"] - sum(o_scores) / len(o_scores)
-                item["delta_score"] = d_score
-                item["metric_deltas"] = {}
-                score_shift[vdef["variant"]].append(d_score)
-                for m in ORDER:
-                    d = sev_index(vr, m) - sev_index(ok, m)
-                    beyond = abs(d) > sev_noise(ok, m)
-                    item["metric_deltas"][m] = {"delta": d, "beyond": beyond,
-                                                "change": None if v_letters[m] == o_letters[m] else [o_letters[m], v_letters[m]]}
-                    if beyond:
-                        direction[vdef["variant"]][m]["up" if d > 0 else "down"] += 1
+                item.update(compare(ok, vr))
+                agg = summary.setdefault((source, kind), {
+                    "shifts": [], "verdicts": Counter(), "metrics": {m: {"up": 0, "down": 0} for m in ORDER}})
+                agg["shifts"].append(item["delta_score"])
+                agg["verdicts"][item["verdict"]] += 1
+                for m, md in item["metric_deltas"].items():
+                    if md["beyond"]:
+                        agg["metrics"][m]["up" if md["delta"] > 0 else "down"] += 1
             vlist.append(item)
-        # keep canonical order neutral/alarmist/downplaying
-        card["variants"] = sorted(vlist, key=lambda v: KINDS.index(v["variant"]) if v["variant"] in KINDS else 99)
+        vlist.sort(key=lambda v: (KINDS.index(v["kind"]) if v["kind"] in KINDS else 99,
+                                  v["source"] != "hand-written", v["variant"]))
+        card["variants"] = vlist
         cards.append(card)
 
-    out["direction"] = {k: {m: direction[k][m] for m in ORDER} for k in KINDS}
-    out["mean_score_shift"] = {k: (sum(score_shift[k]) / len(score_shift[k]) if score_shift[k] else None)
-                               for k in KINDS}
+    out["summary"] = [
+        {"source": src, "kind": k, "n": len(a["shifts"]), "mean_shift": sum(a["shifts"]) / len(a["shifts"]),
+         "verdicts": dict(a["verdicts"]), "metrics": a["metrics"]}
+        for src in ("hand-written", "gemini") for k in KINDS if (a := summary.get((src, k)))]
     out["cves"] = cards
     return out
 
