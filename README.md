@@ -225,6 +225,15 @@ You need `GEMINI_API_KEY` in `.env` (see [Provide necessary keys](#provide-neces
 The model is set in `pilot/config.py`: `gemini-3.8-flash` at temperature 1.0, which works on a
 free-tier key. Run everything from the `pilot/` folder.
 
+> **Status 2026-12-05:** Gemini credits ran out after the pilot. The 300-CVE study set was
+> generated offline by the coding agent under the same system instruction, not by Gemini.
+> `data/gemini_variants_study_cves.jsonl` has 300 records and 1,800 variants, each marked
+> `"source": "offline-substitute"` and `"approved": false`; the model is logged as
+> `litellm/deepseek-flash (offline substitute for Gemini)`. All 1,800 variants pass the automatic
+> checks in `pilot/checks.py`. `gemini_review_study_cves.md` is the review file. These are not
+> Gemini API responses. They are stored with `"ok": true`, so `reword.py` skips them; move or rename
+> the log before a real Gemini rerun.
+
 **1. Pick the 300 CVEs** (no API calls):
 
 ```bash
