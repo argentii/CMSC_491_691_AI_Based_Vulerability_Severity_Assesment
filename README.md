@@ -14,7 +14,7 @@ This repo is the **pilot**. It answers three questions before a full study:
 
 - **Python 3.11+** (developed on 3.12)
 - **A TypeSafe API key**, for calling Jev
-- **A Gemini API key**, only for generating variants with `prompts/gemini_reword.md`. Get one at https://aistudio.google.com/apikey
+- **A Gemini API key**, only for generating variants with `prompts/llm_reword.md`. Get one at https://aistudio.google.com/apikey
 - *Optional:* **an NVD API key**. Without one, NVD allows 5 requests per 30 seconds, so `fetch_cves.py` is slower but still works. Request a free key at https://nvd.nist.gov/developers/request-an-api-key
 - Python packages (listed in `requirements.txt`):
 
@@ -217,7 +217,7 @@ Critical 9.0–10.0.
 ## Generating variants with Gemini (for the full study)
 
 The pilot's variants were written by hand. For the full study, `pilot/reword.py` asks Gemini to
-write them, using the prompt in `prompts/gemini_reword.md`. For each CVE, Gemini returns a list of
+write them, using the prompt in `prompts/llm_reword.md`. For each CVE, Gemini returns a list of
 the facts relevant to each of the 8 metrics, plus 6 variants: `neutral_1`, `neutral_2`,
 `neutral_3`, `alarmist`, `downplaying` and `verbose`, each with a fact-by-fact self-check.
 
@@ -228,11 +228,24 @@ free-tier key. Run everything from the `pilot/` folder.
 > **Status 2026-12-05:** Gemini credits ran out after the pilot. The 300-CVE study set was
 > generated offline by the coding agent under the same system instruction, not by Gemini.
 > `data/gemini_variants_study_cves.jsonl` has 300 records and 1,800 variants, each marked
-> `"source": "offline-substitute"` and `"approved": false`; the model is logged as
+> `"source": "offline-substitute"`; the model is logged as
 > `litellm/deepseek-flash (offline substitute for Gemini)`. All 1,800 variants pass the automatic
 > checks in `pilot/checks.py`. `gemini_review_study_cves.md` is the review file. These are not
 > Gemini API responses. They are stored with `"ok": true`, so `reword.py` skips them; move or rename
 > the log before a real Gemini rerun.
+>
+> **Approved 2026-12-05:** the user approved all 1,800 study variants as one batch, not one by one.
+> Each record in `data/gemini_variants_study_cves.jsonl` now has `"approved": true`,
+> `"approved_on": "2026-12-05"` and an `approval_scope` field saying so. The Jev runs in
+> `data/study_runs.jsonl` were made earlier that day, before the approval, so their
+> `variant_approved` field says `false`. It records the status at run time; use the variants file
+> for the current approval status.
+>
+> `data/study_runs.jsonl` is 115 MB, over GitHub's 100 MB file limit, so git holds a gzipped copy,
+> `data/study_runs.jsonl.gz` (3.4 MB, same content). Read it with Python's `gzip.open(path, "rt")`.
+> `run_study.py` appends to the uncompressed file; after a rerun, refresh the copy with
+> `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original,
+> `-n` leave out the timestamp so identical data gives an identical file, `-f` overwrite the old copy).
 
 **1. Pick the 300 CVEs** (no API calls):
 
@@ -304,7 +317,7 @@ pilot/
   summarize.py     Step 6: writes pilot_report.md
   report_notes.md  written findings and recommendation included in the report
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
-  reword.py        writes variants with Gemini (prompt in prompts/gemini_reword.md)
+  reword.py        writes variants with Gemini (prompt in prompts/llm_reword.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
 app/
@@ -313,7 +326,7 @@ app/
   static/          app frontend: index.html + app.js + style.css (no build step)
   test_app.py      offline tests with a fake Jev client
 prompts/
-  gemini_reword.md the Gemini prompt that writes variants for the full study (see above)
+  llm_reword.md    the LLM prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)
 setup_keys.sh      asks for your API keys and saves them to .env
 CLAUDE.md          the full pilot plan and ground rules

@@ -11,3 +11,7 @@ data/app_jobs.jsonl
 
 # Personal Claude Code settings for this project
 .claude/settings.local.json
+
+# Full-study Jev log: 115 MB, over GitHub's 100 MB limit. The gzipped copy
+# data/study_runs.jsonl.gz is committed instead; regenerate it after any rerun.
+data/study_runs.jsonl
