@@ -52,3 +52,4 @@ SELECT_SEED = 491  # fixed, so the selection can be reproduced exactly
 STUDY_VARIANTS_PATH = DATA / "gemini_variants_study_cves.jsonl"
 STUDY_RUNS_PATH = DATA / "study_runs.jsonl"  # kept apart from the pilot's runs.jsonl
 STUDY_REPEATS = 8  # chosen 2026-12-05 (pilot report suggested 10)
+STUDY_REPORT_PATH = ROOT / "study_report.md"  # written by analyze_study.py

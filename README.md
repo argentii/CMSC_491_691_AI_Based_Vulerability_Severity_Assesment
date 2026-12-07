@@ -294,6 +294,17 @@ To try the prompt by hand instead (for example in Google AI Studio), paste the *
 instruction** block as the system instructions, the **Response schema** block as the structured
 output schema, and the **User message template** filled in with one description.
 
+**4. Analyse the Jev runs** (no API calls, a few seconds):
+
+```bash
+../.venv/bin/python analyze_study.py
+```
+
+This reads `data/study_runs.jsonl` (or the committed `data/study_runs.jsonl.gz` if the uncompressed
+file isn't there) and writes `study_report.md`: noise on identical input, accuracy against NVD, each
+variant kind's shift from its original, and sign tests of alarmist, downplaying and verbose against
+the 3 neutral paraphrases.
+
 ## Description plus code: direct-severity experiment
 
 See [code_direct/README.md](code_direct/README.md) for the separate 15-CVE experiment,
@@ -317,6 +328,8 @@ pilot/
   summarize.py     Step 6: writes pilot_report.md
   report_notes.md  written findings and recommendation included in the report
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
+  run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs.jsonl
+  analyze_study.py full study: saved runs -> study_report.md (no API calls)
   reword.py        writes variants with Gemini (prompt in prompts/llm_reword.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
