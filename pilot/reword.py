@@ -1,4 +1,4 @@
-"""Ask Gemini to write the 6 variants for each CVE, using prompts/llm_reword.md as is.
+"""Ask Gemini to write the 6 variants for each CVE, using prompts/v1_llm_prompt.md as is.
 
 Usage: python reword.py [--input FILE] [--yes] [--review-only]
   --input FILE   JSONL of CVEs to rewrite (needs "cve_id" and "description" on each line), e.g.

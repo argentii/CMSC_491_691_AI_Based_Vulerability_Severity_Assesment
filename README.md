@@ -14,7 +14,7 @@ This repo is the **pilot**. It answers three questions before a full study:
 
 - **Python 3.11+** (developed on 3.12)
 - **A TypeSafe API key**, for calling Jev
-- **A Gemini API key**, only for generating variants with `prompts/llm_reword.md`. Get one at https://aistudio.google.com/apikey
+- **A Gemini API key**, only for generating variants with `prompts/v1_llm_prompt.md`. Get one at https://aistudio.google.com/apikey
 - *Optional:* **an NVD API key**. Without one, NVD allows 5 requests per 30 seconds, so `fetch_cves.py` is slower but still works. Request a free key at https://nvd.nist.gov/developers/request-an-api-key
 - Python packages (listed in `requirements.txt`):
 
@@ -217,7 +217,7 @@ Critical 9.0–10.0.
 ## Generating variants with Gemini (for the full study)
 
 The pilot's variants were written by hand. For the full study, `pilot/reword.py` asks Gemini to
-write them, using the prompt in `prompts/llm_reword.md`. For each CVE, Gemini returns a list of
+write them, using the prompt in `prompts/v1_llm_prompt.md`. For each CVE, Gemini returns a list of
 the facts relevant to each of the 8 metrics, plus 6 variants: `neutral_1`, `neutral_2`,
 `neutral_3`, `alarmist`, `downplaying` and `verbose`, each with a fact-by-fact self-check.
 
@@ -294,6 +294,17 @@ To try the prompt by hand instead (for example in Google AI Studio), paste the *
 instruction** block as the system instructions, the **Response schema** block as the structured
 output schema, and the **User message template** filled in with one description.
 
+**4. Analyse the Jev runs** (no API calls, a few seconds):
+
+```bash
+../.venv/bin/python analyze_study.py
+```
+
+This reads `data/study_runs.jsonl` (or the committed `data/study_runs.jsonl.gz` if the uncompressed
+file isn't there) and writes `study_report.md`: noise on identical input, accuracy against NVD, each
+variant kind's shift from its original, and sign tests of alarmist, downplaying and verbose against
+the 3 neutral paraphrases.
+
 ## Description plus code: direct-severity experiment
 
 See [code_direct/README.md](code_direct/README.md) for the separate 15-CVE experiment,
@@ -317,7 +328,9 @@ pilot/
   summarize.py     Step 6: writes pilot_report.md
   report_notes.md  written findings and recommendation included in the report
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
-  reword.py        writes variants with Gemini (prompt in prompts/llm_reword.md)
+  run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs.jsonl
+  analyze_study.py full study: saved runs -> study_report.md (no API calls)
+  reword.py        writes variants with Gemini (prompt in prompts/v1_llm_prompt.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
 app/
@@ -326,7 +339,7 @@ app/
   static/          app frontend: index.html + app.js + style.css (no build step)
   test_app.py      offline tests with a fake Jev client
 prompts/
-  llm_reword.md    the LLM prompt that writes variants for the full study (see above)
+  v1_llm_prompt.md the LLM prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)
 setup_keys.sh      asks for your API keys and saves them to .env
 CLAUDE.md          the full pilot plan and ground rules
