@@ -1,5 +1,5 @@
 """Automatic meaning-preservation checks for reworded descriptions (the list at the end of
-prompts/gemini_reword.md). Pure string checks: no I/O, no keys, no network, so the read-only
+prompts/llm_reword.md). Pure string checks: no I/O, no keys, no network, so the read-only
 dashboard (web.py) can import them as well as reword.py.
 """
 import re
