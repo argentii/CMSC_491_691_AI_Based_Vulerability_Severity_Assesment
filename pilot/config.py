@@ -49,7 +49,12 @@ STUDY_CVES_PATH = DATA / "study_cves.jsonl"
 SELECT_SEED = 491  # fixed, so the selection can be reproduced exactly
 
 # --- Full-study Jev runs (run_study.py) ---
-STUDY_VARIANTS_PATH = DATA / "gemini_variants_study_cves.jsonl"
-STUDY_RUNS_PATH = DATA / "study_runs.jsonl"  # kept apart from the pilot's runs.jsonl
 STUDY_REPEATS = 8  # chosen 2026-12-05 (pilot report suggested 10)
-STUDY_REPORT_PATH = ROOT / "study_report.md"  # written by analyze_study.py
+STUDY_RUN_NUMBERS = (1, 2, 3)  # independent sets of rewrites of the same 300 CVEs
+
+
+def study_paths(run: int):
+    """(variants file, Jev log, report) for one set of rewrites. Run 1's names have no suffix."""
+    s = "" if run == 1 else f"_run{run}"
+    return (DATA / f"gemini_variants_study_cves{s}.jsonl", DATA / f"study_runs{s}.jsonl",
+            ROOT / f"study_report{s}.md")

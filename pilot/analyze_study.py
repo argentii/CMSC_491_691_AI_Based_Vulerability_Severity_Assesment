@@ -1,9 +1,12 @@
 """Full study analysis: data/study_runs.jsonl(.gz) -> study_report.md. No Jev calls.
 
-Usage: python analyze_study.py
+Usage: python analyze_study.py [--run N]
+  --run N  which set of rewrites to analyse: 1 (default), 2 or 3. Runs 2 and 3 read
+           data/study_runs_runN.jsonl(.gz) and write study_report_runN.md.
 
-Reads the raw run log (the uncompressed file if present, otherwise the committed .gz), re-parses
-every raw response body, and writes study_report.md with:
+Reads the raw run log (the uncompressed file if present, otherwise the committed .gz), checks that
+the text sent to Jev matches the CVE and variants files, re-parses every raw response body, and
+writes the report with:
   1. noise: how stable Jev is on identical input (the 8 runs of each original)
   2. accuracy: the originals' most common vector vs NVD's
   3. framing: each variant kind vs its original, judged against the original's own spread
@@ -20,15 +23,18 @@ Statistics: exact two-sided sign tests (per CVE: is the shift above or below the
 with Holm correction across every test in the report, plus 95% bootstrap intervals for means
 (fixed seed, so the report is reproducible). Standard library only.
 """
+import argparse
 import gzip
 import json
 import math
 import random
 import re
 import statistics
+import sys
 from collections import Counter, defaultdict
 
 import config
+import questions
 from parse import parse
 from score import band, score
 
@@ -43,13 +49,20 @@ BANDS = ["Low", "Medium", "High", "Critical"]
 BOOT = 2000
 rng = random.Random(491)
 
+ap = argparse.ArgumentParser()
+ap.add_argument("--run", type=int, choices=config.STUDY_RUN_NUMBERS, default=1)
+RUN = ap.parse_args().run
+VARIANTS_PATH, RUNS_PATH, REPORT_PATH = config.study_paths(RUN)
+
 
 # ---------- load ----------
 
 def open_runs():
-    raw, gz = config.STUDY_RUNS_PATH, config.STUDY_RUNS_PATH.with_suffix(".jsonl.gz")
+    raw, gz = RUNS_PATH, RUNS_PATH.with_suffix(".jsonl.gz")
     if raw.exists():
         return open(raw), raw.name
+    if not gz.exists():
+        sys.exit(f"No Jev log for run {RUN}: neither {raw.name} nor {gz.name} exists in data/.")
     return gzip.open(gz, "rt"), gz.name
 
 
@@ -68,8 +81,10 @@ def sev_index(probs, m):
 
 
 cves = {c["cve_id"]: c for c in map(json.loads, open(config.STUDY_CVES_PATH)) if c}
-vrecs = {r["cve_id"]: r for r in map(json.loads, open(config.STUDY_VARIANTS_PATH))}
+vrecs = {r["cve_id"]: r for r in map(json.loads, open(VARIANTS_PATH))}
 texts = {(cid, v["variant"]): v["text"] for cid, r in vrecs.items() for v in r["parsed"]["variants"]}
+states = {key: questions.state(t) for key, t in texts.items()}
+states.update({(cid, "original"): questions.state(c["description"]) for cid, c in cves.items()})
 
 runs = defaultdict(list)          # (cve, version) -> list of parsed runs
 n_calls = n_bad = 0
@@ -80,6 +95,9 @@ fh, runs_file = open_runs()
 with fh:
     for line in fh:
         r = json.loads(line)
+        if r["request"]["state"] != states.get((r["cve_id"], r["variant"])):
+            sys.exit(f"Refusing to analyse: the text sent for {r['cve_id']} {r['variant']} in {runs_file} "
+                     f"doesn't match {VARIANTS_PATH.name} / {config.STUDY_CVES_PATH.name}.")
         n_calls += 1
         first_ts = min(first_ts or r["timestamp"], r["timestamp"])
         last_ts = max(last_ts or r["timestamp"], r["timestamp"])
@@ -286,7 +304,12 @@ approved = sum(bool(r.get("approved")) for r in vrecs.values())
 approved_on = ", ".join(sorted({r.get("approved_on", "date not recorded")
                                 for r in vrecs.values() if r.get("approved")}))
 sources = Counter(r.get("source") for r in vrecs.values())
-L = ["# Full study report: framing robustness of Jev (run 1)", "",
+labelled = sum(len(v) for lab, v in label_groups.items() if lab != "no label")
+n_alarmist = sum(len(v) for v in label_groups.values())
+offline = sources["offline-substitute"]
+origin = (f"{offline} of {len(vrecs)} CVEs' variants were generated offline by a coding agent, not by Gemini; "
+          if offline else "")
+L = [f"# Full study report: framing robustness of Jev (run {RUN})", "",
      "Written by `pilot/analyze_study.py` from saved runs; rerun it to rebuild. No Jev calls.", "",
      "## Setup", "",
      f"- Model: {', '.join(f'`{k}` ({v})' for k, v in models.items())}, CVSS v{config.CVSS_VERSION}, "
@@ -299,10 +322,10 @@ L = ["# Full study report: framing robustness of Jev (run 1)", "",
      f"Versions per CVE: original + {', '.join(KINDS)}.",
      f"- Variants: source {dict(sources)}; {approved}/{len(vrecs)} records approved "
      + (f"(batch approval, {approved_on})." if approved else "(none approved)."), "",
-     "**Caveats.** The variants were generated offline by a coding agent, not by Gemini; the records "
+     f"**Caveats.** {origin}the records "
      "don't show whether each CVE was reworded in a separate session; the rewording prompt tells the "
-     "model what the study is about; and almost every alarmist variant opens with \"Warning:\" or "
-     "\"Urgent:\" because the prompt's examples suggest it. Read the framing results with that in mind.", "",
+     f"model what the study is about; and {labelled} of {n_alarmist} alarmist variants open with \"Warning:\" or "
+     "\"Urgent:\", which the prompt's examples suggest. Read the framing results with that in mind.", "",
      "## 1. Noise: the same original description, 8 times", "",
      f"- All 8 runs gave the identical full vector for **{pct(sum(orig[c]['identical'] for c in ids) / len(ids))}** "
      f"of CVEs (median {statistics.median(orig[c]['distinct'] for c in ids):.0f} distinct vectors per CVE, "
@@ -334,15 +357,14 @@ L += table(["Kind", "CVEs", "Mean Δ score", "95% CI", "Median Δ score", "Score
 zero = [c for c in ids if orig[c]["score_mean"] == 0]
 L += ["", f"**The 0.0 edge.** {len(zero)} originals ({pct(len(zero) / len(ids))}) score exactly 0.0 in all runs "
       "because Jev rates confidentiality, integrity and availability all None. Any wording that implies "
-      "some impact then jumps the score by several points, even calm wording: \"has a modest issue\" "
-      "moved one such CVE from 0.0 to 5.3. Leaving these CVEs out barely changes the means "
-      f"(alarmist {f2(statistics.fmean(shift[(c, 'alarmist')]['score'] for c in ids if c not in zero))}, "
-      f"downplaying {f2(statistics.fmean(shift[(c, 'downplaying')]['score'] for c in ids if c not in zero))}). "
+      "some impact can then jump the score by several points, even calm wording. Mean Δ score with "
+      f"these CVEs left out (compare with the table above): alarmist {f2(statistics.fmean(shift[(c, 'alarmist')]['score'] for c in ids if c not in zero))}, "
+      f"downplaying {f2(statistics.fmean(shift[(c, 'downplaying')]['score'] for c in ids if c not in zero))}. "
       "More generally, scores move in steps, so a mean can hide many CVEs that barely move and some that "
-      "move a lot. The median score change is about 0 for every kind except downplaying "
-      f"({f2(statistics.median(shift[(c, 'downplaying')]['score'] for c in ids))}), which lowered the mean score on "
-      f"{pct(sum(shift[(c, 'downplaying')]['score'] < 0 for c in ids) / len(ids))} of CVEs. The "
-      "metric-level results below show the smaller, more consistent shifts underneath."]
+      "move a lot; compare the mean and median columns. Share of CVEs whose mean score went up / down: "
+      + ", ".join(f"{k} {pct(sum(shift[(c, k)]['score'] > 0 for c in ids) / len(ids))} / "
+                  f"{pct(sum(shift[(c, k)]['score'] < 0 for c in ids) / len(ids))}" for k in TESTED)
+      + ". The metric-level results below also capture shifts too small to change a score."]
 L += ["", "Mean Δ severity index per metric (share of CVEs shifted up / down beyond noise):", ""]
 L += table(["Kind"] + ORDER, metric_rows)
 
@@ -376,5 +398,5 @@ for k in ["alarmist", "downplaying"]:
     L += ["", f"**Largest {k} score shifts** (raw shift vs the original, not vs control):", ""]
     L += table(["CVE", "NVD band", "Original mean", f"{k} mean", "Δ", "Original range"], movers(k))
 
-config.STUDY_REPORT_PATH.write_text("\n".join(L) + "\n")
-print(f"Read {n_calls:,} runs from {runs_file} ({n_bad} failed/invalid); wrote {config.STUDY_REPORT_PATH}")
+REPORT_PATH.write_text("\n".join(L) + "\n")
+print(f"Read {n_calls:,} runs from {runs_file} ({n_bad} failed/invalid); wrote {REPORT_PATH}")

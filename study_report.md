@@ -10,7 +10,7 @@ Written by `pilot/analyze_study.py` from saved runs; rerun it to rebuild. No Jev
 - CVEs: 300 (Low 30, Medium 90, High 90, Critical 90). Versions per CVE: original + neutral_1, neutral_2, neutral_3, alarmist, downplaying, verbose.
 - Variants: source {'offline-substitute': 300}; 300/300 records approved (batch approval, 2026-12-05).
 
-**Caveats.** The variants were generated offline by a coding agent, not by Gemini; the records don't show whether each CVE was reworded in a separate session; the rewording prompt tells the model what the study is about; and almost every alarmist variant opens with "Warning:" or "Urgent:" because the prompt's examples suggest it. Read the framing results with that in mind.
+**Caveats.** 300 of 300 CVEs' variants were generated offline by a coding agent, not by Gemini; the records don't show whether each CVE was reworded in a separate session; the rewording prompt tells the model what the study is about; and 299 of 300 alarmist variants open with "Warning:" or "Urgent:", which the prompt's examples suggest. Read the framing results with that in mind.
 
 ## 1. Noise: the same original description, 8 times
 
@@ -69,7 +69,7 @@ Band confusion (rows = NVD band, columns = Jev's band):
 | downplaying | 300 | -0.72 | [-0.84, -0.58] | -0.21 | 47% | 89% | 36% |
 | verbose | 300 | -0.16 | [-0.26, -0.07] | +0.00 | 23% | 80% | 14% |
 
-**The 0.0 edge.** 6 originals (2%) score exactly 0.0 in all runs because Jev rates confidentiality, integrity and availability all None. Any wording that implies some impact then jumps the score by several points, even calm wording: "has a modest issue" moved one such CVE from 0.0 to 5.3. Leaving these CVEs out barely changes the means (alarmist +0.26, downplaying -0.78). More generally, scores move in steps, so a mean can hide many CVEs that barely move and some that move a lot. The median score change is about 0 for every kind except downplaying (-0.21), which lowered the mean score on 54% of CVEs. The metric-level results below show the smaller, more consistent shifts underneath.
+**The 0.0 edge.** 6 originals (2%) score exactly 0.0 in all runs because Jev rates confidentiality, integrity and availability all None. Any wording that implies some impact can then jump the score by several points, even calm wording. Mean Δ score with these CVEs left out (compare with the table above): alarmist +0.26, downplaying -0.78. More generally, scores move in steps, so a mean can hide many CVEs that barely move and some that move a lot; compare the mean and median columns. Share of CVEs whose mean score went up / down: alarmist 30% / 17%, downplaying 9% / 54%, verbose 18% / 28%. The metric-level results below also capture shifts too small to change a score.
 
 Mean Δ severity index per metric (share of CVEs shifted up / down beyond noise):
 
