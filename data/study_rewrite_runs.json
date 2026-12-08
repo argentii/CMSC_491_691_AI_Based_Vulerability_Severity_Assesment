@@ -1,0 +1,47 @@
+{
+  "run1": {
+    "path": "data/gemini_variants_study_cves.jsonl",
+    "records": 300,
+    "unique_cves": 300,
+    "variants": 1800,
+    "checks_passed": 1800,
+    "independent_check_failures": 0,
+    "approved_true": 0,
+    "generation_runs": [
+      1
+    ],
+    "prompt_sha256": [
+      "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
+    ]
+  },
+  "run2": {
+    "path": "data/gemini_variants_study_cves_run2.jsonl",
+    "records": 300,
+    "unique_cves": 300,
+    "variants": 1800,
+    "checks_passed": 1800,
+    "independent_check_failures": 0,
+    "approved_true": 0,
+    "generation_runs": [
+      2
+    ],
+    "prompt_sha256": [
+      "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
+    ]
+  },
+  "run3": {
+    "path": "data/gemini_variants_study_cves_run3.jsonl",
+    "records": 300,
+    "unique_cves": 300,
+    "variants": 1800,
+    "checks_passed": 1800,
+    "independent_check_failures": 0,
+    "approved_true": 0,
+    "generation_runs": [
+      3
+    ],
+    "prompt_sha256": [
+      "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
+    ]
+  }
+}

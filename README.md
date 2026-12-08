@@ -226,13 +226,17 @@ The model is set in `pilot/config.py`: `gemini-3.8-flash` at temperature 1.0, wh
 free-tier key. Run everything from the `pilot/` folder.
 
 > **Status 2026-12-05:** Gemini credits ran out after the pilot. The 300-CVE study set was
-> generated offline by the coding agent under the same system instruction, not by Gemini.
-> `data/gemini_variants_study_cves.jsonl` has 300 records and 1,800 variants, each marked
-> `"source": "offline-substitute"` and `"approved": false`; the model is logged as
-> `litellm/deepseek-flash (offline substitute for Gemini)`. All 1,800 variants pass the automatic
-> checks in `pilot/checks.py`. `gemini_review_study_cves.md` is the review file. These are not
-> Gemini API responses. They are stored with `"ok": true`, so `reword.py` skips them; move or rename
-> the log before a real Gemini rerun.
+> generated offline **three independent times** by the coding agent under the same system
+> instruction, not by Gemini. Run 1 is `data/gemini_variants_study_cves.jsonl`; the repeats are
+> `data/gemini_variants_study_cves_run2.jsonl` and `..._run3.jsonl`. Each run has 300 records and
+> 1,800 variants (900 records / 5,400 variants total). Every record is marked
+> `"source": "offline-substitute"`, `"generation_run": 1|2|3`, and `"approved": false`; the model
+> is logged as `litellm/deepseek-flash (offline substitute for Gemini)`. All 5,400 variants pass
+> the automatic checks in `pilot/checks.py` plus the run-consistency gates (verbose at least 1.6x,
+> distinct neutrals). Review files: `gemini_review_study_cves.md`, `..._run2.md`, `..._run3.md`;
+> `data/study_rewrite_runs.json` is the run manifest. These are not Gemini API responses. They are
+> stored with `"ok": true`, so `reword.py` skips them; move or rename the logs before a real Gemini
+> rerun.
 
 **1. Pick the 300 CVEs** (no API calls):
 
