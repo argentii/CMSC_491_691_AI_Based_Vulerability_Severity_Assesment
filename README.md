@@ -7,7 +7,7 @@ technical facts stay the same?
 This repo holds three pieces of work:
 
 - **Pilot** (`pilot_report.md`): 15 CVEs for the noise test, 5 of them with hand-written rewordings.
-- **Full study** (`study_report.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each.
+- **Full study** (`study_report.md`, `study_report_run2.md`, `study_report_run3.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each. Runs 1–3 use three independent sets of rewordings.
 - **Description plus code** ([code_direct/README.md](code_direct/README.md)): 15 CVEs, with and without source code.
 
 The pilot came first, to answer three questions before the full study:
@@ -237,11 +237,11 @@ free-tier key. Run everything from the `pilot/` folder.
 > `data/gemini_variants_study_cves_run2.jsonl` and `..._run3.jsonl`. Each run has 300 records and
 > 1,800 variants (900 records / 5,400 variants total). Every record is marked
 > `"source": "offline-substitute"` and `"generation_run": 1|2|3`; all three runs are
-> approved (below), but only run 1 has been sent to Jev. The model is logged as
+> approved (below) and have been sent to Jev. The model is logged as
 > `litellm/deepseek-flash (offline substitute for Gemini)`. All 5,400 variants pass the automatic
 > checks in `pilot/checks.py`; runs 2 and 3 also meet the extra quality gates (verbose at least
-> 1.6x, distinct neutrals). **Run 1 is the exact approved set that Jev assessed** and must not be
-> edited after those runs. Review files: `gemini_review_study_cves.md`, `..._run2.md`,
+> 1.6x, distinct neutrals). **These are the exact sets that Jev assessed**, so they must not be
+> edited. Review files: `gemini_review_study_cves.md`, `..._run2.md`,
 > `..._run3.md`; `data/study_rewrite_runs.json` is the run manifest. These are not Gemini API
 > responses. They are stored with `"ok": true`, so `reword.py` skips them; move or rename the logs
 > before a real Gemini rerun. The prompt file was later renamed from
@@ -259,7 +259,8 @@ free-tier key. Run everything from the `pilot/` folder.
 > `data/study_runs.jsonl` is 115 MB, over GitHub's 100 MB file limit, so git holds a gzipped copy,
 > `data/study_runs.jsonl.gz` (3.4 MB, same content). Read it with Python's `gzip.open(path, "rt")`.
 > `run_study.py` appends to the uncompressed file, unpacking it from the `.gz` first if it is
-> missing. It refuses to mix two sets of variants in one log. After a rerun, refresh the copy with
+> missing. Runs 2 and 3 have their own logs, `data/study_runs_run2.jsonl` and `..._run3.jsonl`,
+> stored the same way. It refuses to mix two sets of variants in one log. After a rerun, refresh the copy with
 > `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original,
 > `-n` leave out the timestamp so identical data gives an identical file, `-f` overwrite the old copy).
 
@@ -310,11 +311,26 @@ To try the prompt by hand instead (for example in Google AI Studio), paste the *
 instruction** block as the system instructions, the **Response schema** block as the structured
 output schema, and the **User message template** filled in with one description.
 
-**4. Analyse the Jev runs** (no API calls, a few seconds):
+**4. Send a set to Jev** (16,800 calls, about $0.89 and 20 minutes per run):
 
 ```bash
-../.venv/bin/python analyze_study.py
+caffeinate -i ../.venv/bin/python run_study.py --run 2
 ```
+
+- `caffeinate -i` keeps the Mac awake until the script finishes.
+- `--run`: which set of rewordings to send, 1 (default), 2 or 3. All three are already done, so this
+  reports 0 calls to run.
+- It shows the call count and estimated cost and asks first. `--yes` skips the question.
+- `--include-unapproved` also sends variants not marked `"approved": true`.
+
+**5. Analyse the Jev runs** (no API calls, a few seconds):
+
+```bash
+../.venv/bin/python analyze_study.py --run 1
+```
+
+`--run` picks the set: 1 (default), 2 or 3. Runs 2 and 3 use files ending in `_run2` and `_run3`, and
+the script stops if the log doesn't match the rewordings. For run 1:
 
 This reads `data/study_runs.jsonl` (or the committed `data/study_runs.jsonl.gz` if the uncompressed
 file isn't there) and writes `study_report.md`: noise on identical input, accuracy against NVD, each
@@ -344,8 +360,8 @@ pilot/
   summarize.py     Step 6: writes pilot_report.md
   report_notes.md  written findings and recommendation included in the report
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
-  run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs.jsonl
-  analyze_study.py full study: saved runs -> study_report.md (no API calls)
+  run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs[_runN].jsonl
+  analyze_study.py full study: saved runs -> study_report[_runN].md (no API calls)
   reword.py        writes variants with Gemini (prompt in prompts/v1_llm_prompt.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)

@@ -9,7 +9,7 @@ The repo holds three pieces of work. Keep their data and reports separate.
 | Work | Status | Inputs | Raw Jev log | Report |
 |---|---|---|---|---|
 | **Pilot**: 15 CVEs for noise, 5 with hand-written variants | Run | `data/cves.jsonl`, `data/variants.jsonl` | `data/runs.jsonl` | `pilot_report.md` |
-| **Full study**: 300 CVEs × 7 versions × 8 repeats = 16,800 calls | Run 1 done 2026-12-06 | `data/study_cves.jsonl`, `data/gemini_variants_study_cves.jsonl` | `data/study_runs.jsonl.gz` | `study_report.md` |
+| **Full study**: 300 CVEs × 7 versions × 8 repeats = 16,800 calls per run, 3 runs | Run 1 done 2026-12-05, runs 2 and 3 done 2026-12-08; comparison across runs not written yet | `data/study_cves.jsonl`, `data/gemini_variants_study_cves[_runN].jsonl` | `data/study_runs[_runN].jsonl.gz` | `study_report[_runN].md` |
 | **`code_direct/`**: 15 CVEs, with or without source code, direct severity or 8 metrics | Run | `code_direct/data/` | `code_direct/data/*runs.jsonl` | `code_direct/*.md` |
 
 `CLAUDE_pilot.md` is the original pilot plan, kept for the record; this file replaces it. `README.md` has every command and flag; `code_direct/README.md` covers that experiment. Results live in the reports, so read them there instead of copying numbers here.
@@ -45,8 +45,8 @@ pilot/               # run these scripts from inside pilot/
   select_cves.py     # study: pick the 300 CVEs from cleaned_dataset/
   reword.py          # study: write 6 variants per CVE with Gemini
   checks.py          # automatic meaning-preservation checks
-  run_study.py       # study: originals + variants -> data/study_runs.jsonl
-  analyze_study.py   # study: saved runs -> study_report.md (no API calls)
+  run_study.py       # study: originals + variants -> data/study_runs[_runN].jsonl (--run N)
+  analyze_study.py   # study: saved runs -> study_report[_runN].md (--run N, no API calls)
   web.py, web/       # read-only pilot dashboard, port 8034 (no Jev calls)
 app/                 # local web app, port 8035: code_direct data + confirmed live Jev runs
 code_direct/         # separate experiment, reuses pilot/ modules and the rewording prompt
@@ -91,15 +91,17 @@ These apply to the pilot and the full study. `code_direct/` deliberately varies 
 - **CVEs:** 30 Low + 90 each of Medium, High and Critical, picked with a fixed seed. Don't rerun `select_cves.py --force`; it would replace the study set.
 - **The study variants did not come from Gemini**, despite the `gemini_` filenames. Gemini credits ran out, so a coding agent generated them offline (`"source": "offline-substitute"`). Say so whenever you describe the results. `reword.py` treats these records as done and skips them, so move or rename the logs before a real Gemini run.
 - **Three generation runs exist** (manifest: `data/study_rewrite_runs.json`):
-  - Run 1, `data/gemini_variants_study_cves.jsonl`: approved by the user as one batch on 2026-12-05, and the only set Jev has assessed. Don't edit it.
-  - Runs 2 and 3, `..._run2.jsonl` and `..._run3.jsonl`: independent repeats, approved by the user as a batch on 2026-12-08 but **not sent to Jev yet**. Approval of the text is not approval to spend: ask before running them.
+  - Run 1, `data/gemini_variants_study_cves.jsonl`: approved by the user as one batch on 2026-12-05.
+  - Runs 2 and 3, `..._run2.jsonl` and `..._run3.jsonl`: independent repeats, approved by the user as a batch on 2026-12-08.
+  - Jev has assessed all three, so don't edit any of them. Each run sent the originals again, so it has its own noise baseline.
 - `variant_approved` in the Jev log is the status at run time (`false` for run 1's variants, because approval came afterwards). Use the variants files for the current status.
 
 **Rerunning `run_study.py`:**
 
-- The uncompressed log `data/study_runs.jsonl` is git-ignored (115 MB). If it is missing, the script reads finished calls from the committed `.gz` and unpacks it before appending.
-- One log holds one set of variants. The script refuses to run if the log has different text for the same CVE and variant. To run set 2 or 3, change both `STUDY_VARIANTS_PATH` and `STUDY_RUNS_PATH` in `config.py`, and change `STUDY_REPORT_PATH` before analysing so `study_report.md` isn't overwritten.
-- After any new calls, refresh the committed copy: `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original, `-n` leave out the timestamp, `-f` overwrite the old copy).
+- `--run 1|2|3` (default 1) picks the variants, log and report together, in `run_study.py` and `analyze_study.py`. The paths come from `config.study_paths()`; run 1's names have no suffix.
+- The uncompressed logs are git-ignored (115 MB each). If one is missing, `run_study.py` reads finished calls from the committed `.gz` and unpacks it before appending.
+- One log holds one set of variants. Both scripts refuse a log whose text doesn't match the variants file.
+- After any new calls, refresh the committed copy, e.g. `gzip -9 -k -n -f data/study_runs_run2.jsonl` (`-9` best compression, `-k` keep the original, `-n` leave out the timestamp, `-f` overwrite the old copy).
 
 ## Analysis rules
 
@@ -107,8 +109,8 @@ These apply to the pilot and the full study. `code_direct/` deliberately varies 
 - Agreement with NVD's vector measures accuracy, which is a separate question from consistency. Report them separately.
 - **Pilot: no significance tests.** With 5 CVEs, those results are descriptive only.
 - **Full study:** `analyze_study.py` uses exact two-sided sign tests against the neutral control, with Holm correction across every test in the report, plus bootstrap intervals with a fixed seed. If you add a test, include it in the correction.
-- Keep the caveats in `study_report.md` with the results: offline-generated variants, a rewording prompt that reveals the study's purpose, and alarmist variants that nearly all open with "Warning:" or "Urgent:".
-- `pilot_report.md` and `study_report.md` are generated. Change the script (or `pilot/report_notes.md` for the pilot's prose) and rerun it; don't edit the reports by hand.
+- Keep the caveats in the study reports with the results: offline-generated variants, a rewording prompt that reveals the study's purpose, and alarmist variants that nearly all open with "Warning:" or "Urgent:".
+- `pilot_report.md` and `study_report*.md` are generated. Change the script (or `pilot/report_notes.md` for the pilot's prose) and rerun it; don't edit the reports by hand.
 
 ## Done means
 
