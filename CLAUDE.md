@@ -92,7 +92,7 @@ These apply to the pilot and the full study. `code_direct/` deliberately varies 
 - **The study variants did not come from Gemini**, despite the `gemini_` filenames. Gemini credits ran out, so a coding agent generated them offline (`"source": "offline-substitute"`). Say so whenever you describe the results. `reword.py` treats these records as done and skips them, so move or rename the logs before a real Gemini run.
 - **Three generation runs exist** (manifest: `data/study_rewrite_runs.json`):
   - Run 1, `data/gemini_variants_study_cves.jsonl`: approved by the user as one batch on 2026-12-05, and the only set Jev has assessed. Don't edit it.
-  - Runs 2 and 3, `..._run2.jsonl` and `..._run3.jsonl`: independent repeats, **not approved and not sent to Jev**.
+  - Runs 2 and 3, `..._run2.jsonl` and `..._run3.jsonl`: independent repeats, approved by the user as a batch on 2026-12-08 but **not sent to Jev yet**. Approval of the text is not approval to spend: ask before running them.
 - `variant_approved` in the Jev log is the status at run time (`false` for run 1's variants, because approval came afterwards). Use the variants files for the current status.
 
 **Rerunning `run_study.py`:**

@@ -283,6 +283,8 @@ def movers(k, n=5):
 price = tokens / 1e6 * config.JEV_PRICE_IN
 band_counts = ', '.join(f"{b} {sum(cves[c]['nvd_band'] == b for c in ids)}" for b in BANDS)
 approved = sum(bool(r.get("approved")) for r in vrecs.values())
+approved_on = ", ".join(sorted({r.get("approved_on", "date not recorded")
+                                for r in vrecs.values() if r.get("approved")}))
 sources = Counter(r.get("source") for r in vrecs.values())
 L = ["# Full study report: framing robustness of Jev (run 1)", "",
      "Written by `pilot/analyze_study.py` from saved runs; rerun it to rebuild. No Jev calls.", "",
@@ -296,7 +298,7 @@ L = ["# Full study report: framing robustness of Jev (run 1)", "",
      f"- CVEs: {len(ids)} ({band_counts}). "
      f"Versions per CVE: original + {', '.join(KINDS)}.",
      f"- Variants: source {dict(sources)}; {approved}/{len(vrecs)} records approved "
-     "(batch approval, 2026-12-05).", "",
+     + (f"(batch approval, {approved_on})." if approved else "(none approved)."), "",
      "**Caveats.** The variants were generated offline by a coding agent, not by Gemini; the records "
      "don't show whether each CVE was reworded in a separate session; the rewording prompt tells the "
      "model what the study is about; and almost every alarmist variant opens with \"Warning:\" or "
