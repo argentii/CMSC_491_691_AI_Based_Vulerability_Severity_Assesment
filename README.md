@@ -1,10 +1,16 @@
-# Jev framing-robustness pilot
+# Jev framing-robustness study
 
 Does **Jev** (TypeSafe's System One model) give a different CVSS v3.1 severity for the same
 vulnerability when its description is reworded (different tone, wording, or length) but the
 technical facts stay the same?
 
-This repo is the **pilot**. It answers three questions before a full study:
+This repo holds three pieces of work:
+
+- **Pilot** (`pilot_report.md`): 15 CVEs for the noise test, 5 of them with hand-written rewordings.
+- **Full study** (`study_report.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each.
+- **Description plus code** ([code_direct/README.md](code_direct/README.md)): 15 CVEs, with and without source code.
+
+The pilot came first, to answer three questions before the full study:
 
 1. Can a script call Jev and reliably get structured CVSS output back?
 2. How noisy is Jev on **identical** input? This is the baseline for every later comparison.
@@ -251,7 +257,8 @@ free-tier key. Run everything from the `pilot/` folder.
 >
 > `data/study_runs.jsonl` is 115 MB, over GitHub's 100 MB file limit, so git holds a gzipped copy,
 > `data/study_runs.jsonl.gz` (3.4 MB, same content). Read it with Python's `gzip.open(path, "rt")`.
-> `run_study.py` appends to the uncompressed file; after a rerun, refresh the copy with
+> `run_study.py` appends to the uncompressed file, unpacking it from the `.gz` first if it is
+> missing. It refuses to mix two sets of variants in one log. After a rerun, refresh the copy with
 > `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original,
 > `-n` leave out the timestamp so identical data gives an identical file, `-f` overwrite the old copy).
 
@@ -350,5 +357,6 @@ prompts/
   v1_llm_prompt.md the LLM prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)
 setup_keys.sh      asks for your API keys and saves them to .env
-CLAUDE.md          the full pilot plan and ground rules
+CLAUDE.md          project state and ground rules for Claude Code
+CLAUDE_pilot.md    the original pilot plan, kept for the record
 ```
