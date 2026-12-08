@@ -50,6 +50,7 @@ SELECT_SEED = 491  # fixed, so the selection can be reproduced exactly
 
 # --- Full-study Jev runs (run_study.py) ---
 STUDY_REPEATS = 8  # chosen 2026-12-05 (pilot report suggested 10)
+STUDY_COMPARISON_PATH = ROOT / "study_comparison.md"  # written by compare_runs.py
 STUDY_RUN_NUMBERS = (1, 2, 3)  # independent sets of rewrites of the same 300 CVEs
 
 

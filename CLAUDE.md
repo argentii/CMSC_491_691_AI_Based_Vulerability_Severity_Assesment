@@ -9,7 +9,7 @@ The repo holds three pieces of work. Keep their data and reports separate.
 | Work | Status | Inputs | Raw Jev log | Report |
 |---|---|---|---|---|
 | **Pilot**: 15 CVEs for noise, 5 with hand-written variants | Run | `data/cves.jsonl`, `data/variants.jsonl` | `data/runs.jsonl` | `pilot_report.md` |
-| **Full study**: 300 CVEs × 7 versions × 8 repeats = 16,800 calls per run, 3 runs | Run 1 done 2026-12-05, runs 2 and 3 done 2026-12-08; comparison across runs not written yet | `data/study_cves.jsonl`, `data/gemini_variants_study_cves[_runN].jsonl` | `data/study_runs[_runN].jsonl.gz` | `study_report[_runN].md` |
+| **Full study**: 300 CVEs × 7 versions × 8 repeats = 16,800 calls per run, 3 runs | Run 1 done 2026-12-05, runs 2 and 3 done 2026-12-08 | `data/study_cves.jsonl`, `data/gemini_variants_study_cves[_runN].jsonl` | `data/study_runs[_runN].jsonl.gz` | `study_report[_runN].md`, `study_comparison.md` |
 | **`code_direct/`**: 15 CVEs, with or without source code, direct severity or 8 metrics | Run | `code_direct/data/` | `code_direct/data/*runs.jsonl` | `code_direct/*.md` |
 
 `CLAUDE_pilot.md` is the original pilot plan, kept for the record; this file replaces it. `README.md` has every command and flag; `code_direct/README.md` covers that experiment. Results live in the reports, so read them there instead of copying numbers here.
@@ -47,6 +47,7 @@ pilot/               # run these scripts from inside pilot/
   checks.py          # automatic meaning-preservation checks
   run_study.py       # study: originals + variants -> data/study_runs[_runN].jsonl (--run N)
   analyze_study.py   # study: saved runs -> study_report[_runN].md (--run N, no API calls)
+  compare_runs.py    # study: runs 1-3 side by side -> study_comparison.md (no API calls)
   web.py, web/       # read-only pilot dashboard, port 8034 (no Jev calls)
 app/                 # local web app, port 8035: code_direct data + confirmed live Jev runs
 code_direct/         # separate experiment, reuses pilot/ modules and the rewording prompt
@@ -109,8 +110,9 @@ These apply to the pilot and the full study. `code_direct/` deliberately varies 
 - Agreement with NVD's vector measures accuracy, which is a separate question from consistency. Report them separately.
 - **Pilot: no significance tests.** With 5 CVEs, those results are descriptive only.
 - **Full study:** `analyze_study.py` uses exact two-sided sign tests against the neutral control, with Holm correction across every test in the report, plus bootstrap intervals with a fixed seed. If you add a test, include it in the correction.
+- **Comparing runs:** `compare_runs.py` is descriptive. The 3 runs share the same CVEs and rewriting setup, so don't pool them or combine their p-values. It imports `analyze_study.py` for its numbers, so rerun it after changing that file.
 - Keep the caveats in the study reports with the results: offline-generated variants, a rewording prompt that reveals the study's purpose, and alarmist variants that nearly all open with "Warning:" or "Urgent:".
-- `pilot_report.md` and `study_report*.md` are generated. Change the script (or `pilot/report_notes.md` for the pilot's prose) and rerun it; don't edit the reports by hand.
+- `pilot_report.md`, `study_report*.md` and `study_comparison.md` are generated. Change the script (or `pilot/report_notes.md` for the pilot's prose) and rerun it; don't edit the reports by hand.
 
 ## Done means
 
