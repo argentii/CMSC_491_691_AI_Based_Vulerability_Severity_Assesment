@@ -1,10 +1,16 @@
-# Jev framing-robustness pilot
+# Jev framing-robustness study
 
 Does **Jev** (TypeSafe's System One model) give a different CVSS v3.1 severity for the same
 vulnerability when its description is reworded (different tone, wording, or length) but the
 technical facts stay the same?
 
-This repo is the **pilot**. It answers three questions before a full study:
+This repo holds three pieces of work:
+
+- **Pilot** (`pilot_report.md`): 15 CVEs for the noise test, 5 of them with hand-written rewordings.
+- **Full study** (`study_report.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each.
+- **Description plus code** ([code_direct/README.md](code_direct/README.md)): 15 CVEs, with and without source code.
+
+The pilot came first, to answer three questions before the full study:
 
 1. Can a script call Jev and reliably get structured CVSS output back?
 2. How noisy is Jev on **identical** input? This is the baseline for every later comparison.
@@ -230,8 +236,8 @@ free-tier key. Run everything from the `pilot/` folder.
 > instruction, not by Gemini. Run 1 is `data/gemini_variants_study_cves.jsonl`; the repeats are
 > `data/gemini_variants_study_cves_run2.jsonl` and `..._run3.jsonl`. Each run has 300 records and
 > 1,800 variants (900 records / 5,400 variants total). Every record is marked
-> `"source": "offline-substitute"` and `"generation_run": 1|2|3`; run 1 is approved (below), while
-> runs 2 and 3 are `"approved": false`. The model is logged as
+> `"source": "offline-substitute"` and `"generation_run": 1|2|3`; all three runs are
+> approved (below), but only run 1 has been sent to Jev. The model is logged as
 > `litellm/deepseek-flash (offline substitute for Gemini)`. All 5,400 variants pass the automatic
 > checks in `pilot/checks.py`; runs 2 and 3 also meet the extra quality gates (verbose at least
 > 1.6x, distinct neutrals). **Run 1 is the exact approved set that Jev assessed** and must not be
@@ -244,14 +250,16 @@ free-tier key. Run everything from the `pilot/` folder.
 >
 > **Approved 2026-12-05:** the user approved all 1,800 variants in run 1 as one batch, not one by
 > one. Each record in `data/gemini_variants_study_cves.jsonl` has `"approved": true`,
-> `"approved_on": "2026-12-05"` and an `approval_scope` field saying so. Runs 2 and 3 are not
-> approved. The Jev runs in `data/study_runs.jsonl` were made earlier that day, before the
-> approval, so their `variant_approved` field says `false`. It records the status at run time; use
+> `"approved_on": "2026-12-05"` and an `approval_scope` field saying so. Runs 2 and 3
+> were approved the same way on 2026-12-08, with `"approved_on": "2026-12-08"`. The run 1
+> Jev calls in `data/study_runs.jsonl` were made on 2026-12-05 (local time), before run 1 was
+> approved, so their `variant_approved` field says `false`. It records the status at run time; use
 > the variants files for the current approval status.
 >
 > `data/study_runs.jsonl` is 115 MB, over GitHub's 100 MB file limit, so git holds a gzipped copy,
 > `data/study_runs.jsonl.gz` (3.4 MB, same content). Read it with Python's `gzip.open(path, "rt")`.
-> `run_study.py` appends to the uncompressed file; after a rerun, refresh the copy with
+> `run_study.py` appends to the uncompressed file, unpacking it from the `.gz` first if it is
+> missing. It refuses to mix two sets of variants in one log. After a rerun, refresh the copy with
 > `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original,
 > `-n` leave out the timestamp so identical data gives an identical file, `-f` overwrite the old copy).
 
@@ -350,5 +358,6 @@ prompts/
   v1_llm_prompt.md the LLM prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)
 setup_keys.sh      asks for your API keys and saves them to .env
-CLAUDE.md          the full pilot plan and ground rules
+CLAUDE.md          project state and ground rules for Claude Code
+CLAUDE_pilot.md    the original pilot plan, kept for the record
 ```

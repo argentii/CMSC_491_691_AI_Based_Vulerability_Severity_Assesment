@@ -5,7 +5,7 @@ Written by `pilot/analyze_study.py` from saved runs; rerun it to rebuild. No Jev
 ## Setup
 
 - Model: `jev-1.14.0` (16800), CVSS v3.1, 8 repeats per input. Jev has no temperature or seed.
-- Runs: `study_runs.jsonl`, 16,800 calls from 2026-12-06T04:18 to 2026-12-06T04:38 UTC, 0 failed or invalid.
+- Runs: `study_runs.jsonl.gz`, 16,800 calls from 2026-12-06T04:18 to 2026-12-06T04:38 UTC, 0 failed or invalid.
 - Input tokens: 21.2M, about $0.89 at $0.042/M (price as of 2026-12-03; output is free).
 - CVEs: 300 (Low 30, Medium 90, High 90, Critical 90). Versions per CVE: original + neutral_1, neutral_2, neutral_3, alarmist, downplaying, verbose.
 - Variants: source {'offline-substitute': 300}; 300/300 records approved (batch approval, 2026-12-05).
