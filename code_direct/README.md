@@ -49,7 +49,7 @@ not need to run it. `--force` deliberately replaces both saved selection files.
 ## Rewrite generation and logs
 
 `reword_openrouter.py` loads the existing system instruction and user template from
-`prompts/gemini_reword.md`, using `pilot/reword.py::load_prompt()`. It preserves the
+`prompts/v1_llm_prompt.md`, using `pilot/reword.py::load_prompt()`. It preserves the
 fact-preservation rules and adds a system-instruction suffix restricting each call
 to its requested variants. The user template remains unchanged. It excludes the optional
 worked example, as the original generator does. Schema type names are converted to

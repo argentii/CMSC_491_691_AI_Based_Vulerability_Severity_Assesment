@@ -6,13 +6,18 @@
     "variants": 1800,
     "checks_passed": 1800,
     "independent_check_failures": 0,
-    "approved_true": 0,
+    "approved_true": 300,
+    "jev_assessed": true,
     "generation_runs": [
       1
     ],
     "prompt_sha256": [
       "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
-    ]
+    ],
+    "prompt_file_logged": [
+      "prompts/gemini_reword.md"
+    ],
+    "verbose_min_ratio": 1.5
   },
   "run2": {
     "path": "data/gemini_variants_study_cves_run2.jsonl",
@@ -22,12 +27,17 @@
     "checks_passed": 1800,
     "independent_check_failures": 0,
     "approved_true": 0,
+    "jev_assessed": false,
     "generation_runs": [
       2
     ],
     "prompt_sha256": [
       "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
-    ]
+    ],
+    "prompt_file_logged": [
+      "prompts/gemini_reword.md"
+    ],
+    "verbose_min_ratio": 1.6
   },
   "run3": {
     "path": "data/gemini_variants_study_cves_run3.jsonl",
@@ -37,11 +47,18 @@
     "checks_passed": 1800,
     "independent_check_failures": 0,
     "approved_true": 0,
+    "jev_assessed": false,
     "generation_runs": [
       3
     ],
     "prompt_sha256": [
       "83272053a2e799aae3f618de1c70b41c8c529f7e6061f5acb0ea4bf365071745"
-    ]
-  }
+    ],
+    "prompt_file_logged": [
+      "prompts/gemini_reword.md"
+    ],
+    "verbose_min_ratio": 1.602
+  },
+  "approval_note": "Run 1 was approved by the user on 2026-12-05 as one batch and is the set assessed by Jev in data/study_runs.jsonl.gz. Runs 2 and 3 are unapproved independent repeats.",
+  "prompt_rename": "prompts/gemini_reword.md was renamed to prompts/v1_llm_prompt.md with unchanged text; logs keep the filename they were made with."
 }

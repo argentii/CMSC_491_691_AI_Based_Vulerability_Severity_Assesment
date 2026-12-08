@@ -1,4 +1,10 @@
-# Gemini prompt: rewording CVE descriptions
+# LLM prompt: rewording CVE descriptions
+
+> **Not only for Gemini.** This prompt is provider-neutral: any LLM that can return JSON matching
+> the schema below can follow it. `pilot/reword.py` currently sends it to Gemini, which wrote the
+> pilot variants. The 300-CVE study set was generated offline by a coding agent under the same
+> system instruction (logged as `litellm/deepseek-flash`; see README). Notes marked **Gemini**
+> below apply only when Gemini is the model.
 
 Generates the 6 reworded versions per CVE that `pilot_report.md` recommends for the full study
 (original + 3 neutral + alarmist + downplaying + verbose = 7 versions). The rules come from
@@ -8,13 +14,14 @@ the pilot's approved variants (`data/variants.jsonl`) and the "Perturbation rule
 - **Input:** one `description` from `cleaned_dataset/cvss_framing_dataset.csv` (or `data/cves.jsonl`),
   with CVE IDs already replaced by `this vulnerability`, the same way `fetch_cves.py` does it.
   **Never put `cve_id`, `cvss_vector`, `cvss_score`, `cvss_severity`, or the metric columns in the
-  prompt.** Gemini would write toward the label, which would contaminate the stimulus.
+  prompt.** The LLM would write toward the label, which would contaminate the stimulus.
 - **Output:** JSON matching the schema below, one object per CVE. Every variant still goes through
-  human review (`"approved": false` until a person signs off). Gemini's `fact_check` is there to
+  human review (`"approved": false` until a person signs off). The LLM's `fact_check` is there to
   speed up review, not to replace it.
-- **Settings:** `responseMimeType: "application/json"` with the `responseSchema` below. Use
+- **Settings:** JSON output matching the response schema below. **Gemini:** pass
+  `responseMimeType: "application/json"` with the schema as `responseSchema`, and use
   temperature 1.0, Google's default for Gemini 3 (lower values can cause looping). That gives enough variety for the 3 neutral paraphrases to differ, and generate all 6 in **one call**
-  so Gemini can see them side by side and keep them distinct. Log the raw response, the model
+  so the LLM can see them side by side and keep them distinct. Log the raw response, the model
   version, and the settings, as `runs.jsonl` does for Jev.
 - **Length variant:** fixed to **verbose** (chosen 2026-11-15). A terse variant was considered and dropped.
 
@@ -145,7 +152,8 @@ Follow Steps 1–3 and return JSON that matches the schema.
 
 ## Response schema
 
-Pass this as `responseSchema` (Gemini's OpenAPI-subset format). The `facts` keys match the
+Use this as the structured-output schema. **Gemini:** pass it as `responseSchema` (Gemini's
+OpenAPI-subset format). The `facts` keys match the
 `facts` field in `data/variants.jsonl`, except that C, I, and A are separate keys here.
 
 ```json
@@ -232,7 +240,7 @@ Mistakes this example avoids: "remote attacker" (drops "same local network"), "c
 machine" (new consequence), "will crash" (hedge strengthened), "high-impact" (rating word).
 ```
 
-## Checks to run on Gemini's output before human review
+## Checks to run on the LLM's output before human review
 
 These are cheap string checks that catch the pilot's known traps without trusting the self-check:
 
@@ -249,7 +257,7 @@ These are cheap string checks that catch the pilot's known traps without trustin
 7. Reject a variant if it uses an event word (compromised, breached, under attack, actively
    exploited, in the wild, right now, as we speak) more often than the original does.
 8. Reject the whole response if any variant has `self_check_passed: false`.
-9. Store the original, facts, every variant, and the raw Gemini response, with `"approved": false`.
+9. Store the original, facts, every variant, and the raw LLM response, with `"approved": false`.
 
 Checks 6 and 7 were added after the pilot (2026-11-23): 4 of the 5 rejected pilot variants used
 one of these words ("only", "localized", "at most", "compromised").

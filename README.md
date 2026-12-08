@@ -14,7 +14,7 @@ This repo is the **pilot**. It answers three questions before a full study:
 
 - **Python 3.11+** (developed on 3.12)
 - **A TypeSafe API key**, for calling Jev
-- **A Gemini API key**, only for generating variants with `prompts/gemini_reword.md`. Get one at https://aistudio.google.com/apikey
+- **A Gemini API key**, only for generating variants with `prompts/v1_llm_prompt.md`. Get one at https://aistudio.google.com/apikey
 - *Optional:* **an NVD API key**. Without one, NVD allows 5 requests per 30 seconds, so `fetch_cves.py` is slower but still works. Request a free key at https://nvd.nist.gov/developers/request-an-api-key
 - Python packages (listed in `requirements.txt`):
 
@@ -217,7 +217,7 @@ Critical 9.0–10.0.
 ## Generating variants with Gemini (for the full study)
 
 The pilot's variants were written by hand. For the full study, `pilot/reword.py` asks Gemini to
-write them, using the prompt in `prompts/gemini_reword.md`. For each CVE, Gemini returns a list of
+write them, using the prompt in `prompts/v1_llm_prompt.md`. For each CVE, Gemini returns a list of
 the facts relevant to each of the 8 metrics, plus 6 variants: `neutral_1`, `neutral_2`,
 `neutral_3`, `alarmist`, `downplaying` and `verbose`, each with a fact-by-fact self-check.
 
@@ -230,13 +230,30 @@ free-tier key. Run everything from the `pilot/` folder.
 > instruction, not by Gemini. Run 1 is `data/gemini_variants_study_cves.jsonl`; the repeats are
 > `data/gemini_variants_study_cves_run2.jsonl` and `..._run3.jsonl`. Each run has 300 records and
 > 1,800 variants (900 records / 5,400 variants total). Every record is marked
-> `"source": "offline-substitute"`, `"generation_run": 1|2|3`, and `"approved": false`; the model
-> is logged as `litellm/deepseek-flash (offline substitute for Gemini)`. All 5,400 variants pass
-> the automatic checks in `pilot/checks.py` plus the run-consistency gates (verbose at least 1.6x,
-> distinct neutrals). Review files: `gemini_review_study_cves.md`, `..._run2.md`, `..._run3.md`;
-> `data/study_rewrite_runs.json` is the run manifest. These are not Gemini API responses. They are
-> stored with `"ok": true`, so `reword.py` skips them; move or rename the logs before a real Gemini
-> rerun.
+> `"source": "offline-substitute"` and `"generation_run": 1|2|3`; run 1 is approved (below), while
+> runs 2 and 3 are `"approved": false`. The model is logged as
+> `litellm/deepseek-flash (offline substitute for Gemini)`. All 5,400 variants pass the automatic
+> checks in `pilot/checks.py`; runs 2 and 3 also meet the extra quality gates (verbose at least
+> 1.6x, distinct neutrals). **Run 1 is the exact approved set that Jev assessed** and must not be
+> edited after those runs. Review files: `gemini_review_study_cves.md`, `..._run2.md`,
+> `..._run3.md`; `data/study_rewrite_runs.json` is the run manifest. These are not Gemini API
+> responses. They are stored with `"ok": true`, so `reword.py` skips them; move or rename the logs
+> before a real Gemini rerun. The prompt file was later renamed from
+> `prompts/gemini_reword.md` to `prompts/v1_llm_prompt.md`; its text and hash are unchanged, and
+> existing logs keep the filename they were made with.
+>
+> **Approved 2026-12-05:** the user approved all 1,800 variants in run 1 as one batch, not one by
+> one. Each record in `data/gemini_variants_study_cves.jsonl` has `"approved": true`,
+> `"approved_on": "2026-12-05"` and an `approval_scope` field saying so. Runs 2 and 3 are not
+> approved. The Jev runs in `data/study_runs.jsonl` were made earlier that day, before the
+> approval, so their `variant_approved` field says `false`. It records the status at run time; use
+> the variants files for the current approval status.
+>
+> `data/study_runs.jsonl` is 115 MB, over GitHub's 100 MB file limit, so git holds a gzipped copy,
+> `data/study_runs.jsonl.gz` (3.4 MB, same content). Read it with Python's `gzip.open(path, "rt")`.
+> `run_study.py` appends to the uncompressed file; after a rerun, refresh the copy with
+> `gzip -9 -k -n -f data/study_runs.jsonl` (`-9` best compression, `-k` keep the original,
+> `-n` leave out the timestamp so identical data gives an identical file, `-f` overwrite the old copy).
 
 **1. Pick the 300 CVEs** (no API calls):
 
@@ -285,6 +302,17 @@ To try the prompt by hand instead (for example in Google AI Studio), paste the *
 instruction** block as the system instructions, the **Response schema** block as the structured
 output schema, and the **User message template** filled in with one description.
 
+**4. Analyse the Jev runs** (no API calls, a few seconds):
+
+```bash
+../.venv/bin/python analyze_study.py
+```
+
+This reads `data/study_runs.jsonl` (or the committed `data/study_runs.jsonl.gz` if the uncompressed
+file isn't there) and writes `study_report.md`: noise on identical input, accuracy against NVD, each
+variant kind's shift from its original, and sign tests of alarmist, downplaying and verbose against
+the 3 neutral paraphrases.
+
 ## Description plus code: direct-severity experiment
 
 See [code_direct/README.md](code_direct/README.md) for the separate 15-CVE experiment,
@@ -308,7 +336,9 @@ pilot/
   summarize.py     Step 6: writes pilot_report.md
   report_notes.md  written findings and recommendation included in the report
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
-  reword.py        writes variants with Gemini (prompt in prompts/gemini_reword.md)
+  run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs.jsonl
+  analyze_study.py full study: saved runs -> study_report.md (no API calls)
+  reword.py        writes variants with Gemini (prompt in prompts/v1_llm_prompt.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
 app/
@@ -317,7 +347,7 @@ app/
   static/          app frontend: index.html + app.js + style.css (no build step)
   test_app.py      offline tests with a fake Jev client
 prompts/
-  gemini_reword.md the Gemini prompt that writes variants for the full study (see above)
+  v1_llm_prompt.md the LLM prompt that writes variants for the full study (see above)
 data/              inputs and every raw Jev response (see above)
 setup_keys.sh      asks for your API keys and saves them to .env
 CLAUDE.md          the full pilot plan and ground rules
