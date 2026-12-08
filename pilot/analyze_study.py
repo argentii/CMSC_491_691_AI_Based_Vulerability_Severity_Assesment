@@ -48,6 +48,7 @@ KINDS = NEUTRALS + TESTED
 BANDS = ["Low", "Medium", "High", "Critical"]
 BOOT = 2000
 rng = random.Random(491)
+DP = 9  # round differences to this many decimals, so floating-point residue doesn't count as a shift
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--run", type=int, choices=config.STUDY_RUN_NUMBERS, default=1)
@@ -205,17 +206,17 @@ confusion = Counter((cves[c]["nvd_band"], orig[c]["modal_band"]) for c in ids)
 shift = {}   # (cid, kind) -> {"score": d, "score_beyond": bool, "m": {m: d}, "beyond": {m: bool}, "band": bool}
 for cid in ids:
     o = orig[cid]
-    s_floor = max(o["score_range"], SCORE_FLOOR)
+    s_floor = round(max(o["score_range"], SCORE_FLOOR), DP)
     for k in KINDS:
         v = S.get((cid, k))
         if not v:
             continue
-        d = {m: v["m"][m]["sev"] - o["m"][m]["sev"] for m in ORDER}
+        d = {m: round(v["m"][m]["sev"] - o["m"][m]["sev"], DP) for m in ORDER}
         shift[(cid, k)] = {
-            "score": v["score_mean"] - o["score_mean"],
-            "score_beyond": abs(v["score_mean"] - o["score_mean"]) > s_floor,
+            "score": round(v["score_mean"] - o["score_mean"], DP),
+            "score_beyond": round(abs(v["score_mean"] - o["score_mean"]), DP) > s_floor,
             "m": d,
-            "beyond": {m: abs(d[m]) > max(o["m"][m]["sev_range"], MIN_FLOOR) for m in ORDER},
+            "beyond": {m: abs(d[m]) > round(max(o["m"][m]["sev_range"], MIN_FLOOR), DP) for m in ORDER},
             "band": v["modal_band"] != o["modal_band"],
         }
 
@@ -249,9 +250,10 @@ def control(cid, field, m=None):
 
 
 tests = []   # (kind, target, mean diff, ci, up, down, p)
+vs_neutral = {}   # (kind, target) -> {cve: shift minus the mean shift of its 3 neutrals}
 for k in TESTED:
     for target in ["score"] + ORDER:
-        diffs = []
+        by_cve = {}
         for c in ids:
             if (c, k) not in shift:
                 continue
@@ -259,7 +261,9 @@ for k in TESTED:
             if ctl is None:
                 continue
             own = shift[(c, k)]["score"] if target == "score" else shift[(c, k)]["m"][target]
-            diffs.append(own - ctl)
+            by_cve[c] = round(own - ctl, DP)
+        vs_neutral[(k, target)] = by_cve
+        diffs = list(by_cve.values())
         up, down, p = sign_test(diffs)
         tests.append([k, target, statistics.fmean(diffs), boot_ci(diffs), up, down, p])
 adj = holm([t[6] for t in tests])
@@ -398,5 +402,6 @@ for k in ["alarmist", "downplaying"]:
     L += ["", f"**Largest {k} score shifts** (raw shift vs the original, not vs control):", ""]
     L += table(["CVE", "NVD band", "Original mean", f"{k} mean", "Δ", "Original range"], movers(k))
 
-REPORT_PATH.write_text("\n".join(L) + "\n")
-print(f"Read {n_calls:,} runs from {runs_file} ({n_bad} failed/invalid); wrote {REPORT_PATH}")
+if __name__ == "__main__":  # compare_runs.py imports this file for its numbers, without writing
+    REPORT_PATH.write_text("\n".join(L) + "\n")
+    print(f"Read {n_calls:,} runs from {runs_file} ({n_bad} failed/invalid); wrote {REPORT_PATH}")

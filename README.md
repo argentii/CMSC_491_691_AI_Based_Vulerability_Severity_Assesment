@@ -7,7 +7,7 @@ technical facts stay the same?
 This repo holds three pieces of work:
 
 - **Pilot** (`pilot_report.md`): 15 CVEs for the noise test, 5 of them with hand-written rewordings.
-- **Full study** (`study_report.md`, `study_report_run2.md`, `study_report_run3.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each. Runs 1–3 use three independent sets of rewordings.
+- **Full study** (`study_report.md`, `study_report_run2.md`, `study_report_run3.md`): 300 CVEs, each with its original description and 6 rewordings, 8 repeats each. Runs 1–3 use three independent sets of rewordings, compared in `study_comparison.md`.
 - **Description plus code** ([code_direct/README.md](code_direct/README.md)): 15 CVEs, with and without source code.
 
 The pilot came first, to answer three questions before the full study:
@@ -329,6 +329,9 @@ caffeinate -i ../.venv/bin/python run_study.py --run 2
 ../.venv/bin/python analyze_study.py --run 1
 ```
 
+To compare the three runs side by side (also no API calls), run `../.venv/bin/python compare_runs.py`.
+It writes `study_comparison.md`, using `analyze_study.py` for every number.
+
 `--run` picks the set: 1 (default), 2 or 3. Runs 2 and 3 use files ending in `_run2` and `_run3`, and
 the script stops if the log doesn't match the rewordings. For run 1:
 
@@ -362,6 +365,7 @@ pilot/
   select_cves.py   picks the 300 full-study CVEs from cleaned_dataset/
   run_study.py     full study: originals + 6 variants x 8 repeats -> data/study_runs[_runN].jsonl
   analyze_study.py full study: saved runs -> study_report[_runN].md (no API calls)
+  compare_runs.py  full study: runs 1-3 side by side -> study_comparison.md (no API calls)
   reword.py        writes variants with Gemini (prompt in prompts/v1_llm_prompt.md)
   web.py           read-only web dashboard (stdlib http.server, no Jev calls)
   web/             dashboard frontend: index.html + app.js + style.css (no build step)
