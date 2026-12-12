@@ -1,0 +1,3 @@
+# Runtime logs and reports can be large. Keep them local and back them up separately.
+*
+!.gitignore
